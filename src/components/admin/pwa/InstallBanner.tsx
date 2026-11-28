@@ -41,9 +41,10 @@ export default function InstallBanner() {
       );
       setVisible(false);
     } else if (outcome === "unavailable") {
+      const diag = await diagnose();
       toast.info(
         "Installation depuis le navigateur",
-        "Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu ⋮ puis « Installer Oda Source Admin ».",
+        "Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu ⋮ puis « Installer Oda Source Admin ». Code : " + diag,
       );
     }
   }
@@ -94,6 +95,20 @@ export default function InstallBanner() {
       )}
     </Shell>
   );
+}
+
+/** Code court qui indique pourquoi le navigateur ne propose pas l'installation. */
+async function diagnose() {
+  const nav = navigator as Navigator & { brave?: unknown };
+  const browser = nav.brave ? "brave" : navigator.userAgent.includes("Edg") ? "edge" : /chrome/i.test(navigator.userAgent) ? "chrome" : "autre";
+  let manifest = "?";
+  try {
+    const r = await fetch("/pwa/admin.webmanifest", { credentials: "include" });
+    manifest = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? "ok" : "bloque" + r.status;
+  } catch {
+    manifest = "erreur";
+  }
+  return browser + "/" + location.host + "/manifeste-" + manifest + "/https-" + window.isSecureContext;
 }
 
 function Shell({
