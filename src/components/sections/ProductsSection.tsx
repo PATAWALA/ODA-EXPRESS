@@ -1,119 +1,121 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PRODUCT_CATEGORIES, PRODUCT_FAMILIES } from "@/content/products";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PRODUCT_FAMILIES } from "@/content/products";
 import { cn } from "@/lib/utils";
 
-export default function ProductsSection() {
-  const [activeCategory, setActiveCategory] = useState("all");
+/**
+ * Mosaïque « bento » : une grande image mise en avant, des tuiles plus petites,
+ * et une dernière tuile qui mène à la demande sur mesure. Pas de filtres ici :
+ * le visiteur choisit d'un coup d'œil (les filtres restent sur la page Produits).
+ */
+const LAYOUT = [
+  "sm:col-span-2 lg:col-span-2 lg:row-span-2", // grande tuile
+  "",
+  "",
+  "lg:col-span-2",
+  "lg:col-span-1",
+];
 
-  const filtered = useMemo(() => {
-    if (activeCategory === "all") return PRODUCT_FAMILIES;
-    return PRODUCT_FAMILIES.filter(
-      (family) => family.categoryId === activeCategory,
-    );
-  }, [activeCategory]);
+export default function ProductsSection() {
+  const picks = [
+    ...PRODUCT_FAMILIES.filter((f) => f.featured),
+    ...PRODUCT_FAMILIES.filter((f) => !f.featured),
+  ].slice(0, 5);
 
   return (
     <section className="bg-white py-20 sm:py-28">
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="max-w-2xl">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
-            Nos produits
-          </p>
-          <h2 className="mt-4 font-display text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[44px] lg:text-[54px]">
-            Ce que nos clients nous confient.
-          </h2>
-          <p className="mt-4 text-[17.5px] lg:text-[19.5px] leading-[1.65] text-zinc-600">
-            Machines, poids lourds, textile, construction : les familles de
-            produits que nous sourçons et expédions régulièrement.
-          </p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
+              Nos produits
+            </p>
+            <h2 className="mt-4 font-display text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[44px] lg:text-[54px]">
+              Tout ce que la Chine fabrique, nous vous le livrons.
+            </h2>
+          </div>
+          <Link
+            href="/produits"
+            className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-bold text-navy-900 transition hover:text-express-600"
+          >
+            Voir tout le catalogue
+            <ArrowRight
+              className="h-4 w-4 transition group-hover:translate-x-1"
+              strokeWidth={2.5}
+            />
+          </Link>
         </div>
 
-        {/* Filtres */}
-        <div className="-mx-5 mt-10 flex gap-2.5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-          {PRODUCT_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setActiveCategory(cat.id)}
-              aria-pressed={activeCategory === cat.id}
-              className={cn(
-                "shrink-0 rounded-full border px-5 py-2.5 text-[15.5px] lg:text-[17.5px] font-semibold transition",
-                activeCategory === cat.id
-                  ? "border-navy-900 bg-navy-900 text-white"
-                  : "border-zinc-300 bg-white text-zinc-700 hover:border-navy-900 hover:text-navy-900",
-              )}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Grille produits */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((family) => (
+        <div className="mt-12 grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:auto-rows-[250px] lg:grid-cols-4">
+          {picks.map((family, i) => (
             <Link
               key={family.slug}
               href={`/produits#${family.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:border-navy-900"
+              className={cn(
+                "group relative isolate overflow-hidden rounded-2xl bg-navy-900",
+                LAYOUT[i],
+              )}
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
-                <Image
-                  src={family.image}
-                  alt={family.title}
-                  fill
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[15.5px] lg:text-[17.5px] font-semibold text-navy-900">
-                  {family.category}
-                </span>
-              </div>
-
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-[20px] lg:text-[22.5px] font-bold tracking-tight text-navy-900 transition group-hover:text-express-600">
-                  {family.title}
-                </h3>
-                {family.description && (
-                  <p className="mt-2.5 flex-1 text-[17px] lg:text-[19px] leading-relaxed text-zinc-600">
-                    {family.description}
-                  </p>
-                )}
-                <span className="mt-5 inline-flex items-center gap-2 text-[15.5px] lg:text-[17.5px] font-bold text-express-600 transition group-hover:gap-3">
-                  Voir les produits
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              <Image
+                src={family.image}
+                alt={family.title}
+                fill
+                sizes={
+                  i === 0
+                    ? "(min-width: 1024px) 640px, 100vw"
+                    : "(min-width: 1024px) 320px, 50vw"
+                }
+                className="object-cover transition duration-700 group-hover:scale-105"
+              />
+              {/* Voile de lisibilité du texte */}
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                <div className="min-w-0">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                    {family.category}
+                  </span>
+                  <h3
+                    className={cn(
+                      "mt-1 font-display font-medium leading-tight text-white",
+                      i === 0
+                        ? "text-[28px] lg:text-[36px]"
+                        : "text-[22px] lg:text-[24px]",
+                    )}
+                  >
+                    {family.title}
+                  </h3>
+                </div>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-navy-900 transition group-hover:bg-express-600 group-hover:text-white">
+                  <ArrowUpRight className="h-5 w-5" strokeWidth={2} />
                 </span>
               </div>
             </Link>
           ))}
-        </div>
 
-        {filtered.length === 0 && (
-          <div className="mt-10 rounded-2xl border border-zinc-200 bg-zinc-50 p-10 text-center">
-            <p className="text-[17px] lg:text-[19px] font-semibold text-navy-900">
-              Aucun produit dans cette catégorie pour l&apos;instant.
-            </p>
-          </div>
-        )}
-
-        <div className="mt-12 flex flex-col items-start gap-4 rounded-2xl bg-zinc-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <p className="text-[17px] lg:text-[19px] text-navy-900">
-            <strong>Un produit qui n&apos;apparaît pas ?</strong> Décrivez-le
-            nous, nous le trouvons pour vous.
-          </p>
+          {/* Dernière tuile : appel à l'action */}
           <Link
             href="/contact"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[13.5px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-express-600 p-7 text-white transition hover:bg-express-700 sm:col-span-2 lg:col-span-3"
           >
-            Décrire mon produit
-            <ArrowRight
-              className="h-4 w-4 transition group-hover:translate-x-0.5"
-              strokeWidth={2.5}
-            />
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              Sur mesure
+            </p>
+            <div>
+              <h3 className="font-display text-[28px] font-medium leading-tight lg:text-[34px]">
+                Un produit introuvable ? Décrivez-le, nous le trouvons.
+              </h3>
+              <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-bold">
+                Décrire mon produit
+                <ArrowRight
+                  className="h-4 w-4 transition group-hover:translate-x-1"
+                  strokeWidth={2.5}
+                />
+              </span>
+            </div>
           </Link>
         </div>
       </div>

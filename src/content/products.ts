@@ -35,7 +35,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     categoryId: "industrie",
     category: "Industrie",
     image:
-      "https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&q=85",
+      "/realisations/machine-bloc.jpeg",
     items: [
       "Presses hydrauliques 10T à 200T",
       "Broyeurs plastique et bois",
