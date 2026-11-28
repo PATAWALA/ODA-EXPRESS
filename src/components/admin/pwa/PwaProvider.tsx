@@ -73,12 +73,17 @@ export default function PwaProvider({
   const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
+    // Comme sur SIAC : aucun service worker. On retire l'ancien s'il est resté
+    // enregistré sur cet appareil, pour repartir d'un état propre.
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register(SW_URL, { scope: "/admin" })
-        .catch(() => {
-          /* silencieux : l'app reste utilisable sans service worker */
-        });
+        .getRegistrations()
+        .then((regs) =>
+          regs
+            .filter((r) => r.active?.scriptURL.endsWith(SW_URL))
+            .forEach((r) => r.unregister()),
+        )
+        .catch(() => {});
     }
 
     function onBeforeInstall(e: Event) {
