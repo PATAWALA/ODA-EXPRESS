@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   description:
     "Espace de gestion ODA Sources : partenaires, projets, clients, contenus et newsletter.",
   applicationName: "Oda Source Admin",
-  // Manifest dédié : c'est lui qui rend l'espace admin installable sous le nom « Oda Source Admin ».
   manifest: "/pwa/admin.webmanifest",
   appleWebApp: {
     capable: true,

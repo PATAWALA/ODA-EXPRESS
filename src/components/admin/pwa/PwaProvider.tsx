@@ -73,6 +73,15 @@ export default function PwaProvider({
   const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
+    // Le manifeste est redemandé avec les cookies : sans eux, la protection du site
+    // peut répondre par une page de contrôle, et Chrome ne voit plus l'application.
+    document.querySelectorAll("link[rel=manifest]").forEach((l) => l.remove());
+    const manifest = document.createElement("link");
+    manifest.rel = "manifest";
+    manifest.href = "/pwa/admin.webmanifest";
+    manifest.crossOrigin = "use-credentials";
+    document.head.appendChild(manifest);
+
     // Comme sur SIAC : aucun service worker. On retire l'ancien s'il est resté
     // enregistré sur cet appareil, pour repartir d'un état propre.
     if ("serviceWorker" in navigator) {
