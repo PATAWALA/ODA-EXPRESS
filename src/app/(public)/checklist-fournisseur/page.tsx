@@ -53,7 +53,7 @@ export default function ChecklistPage() {
       <h1 className="mt-4 font-display text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-navy-900 sm:text-[46px]">
         Vérifier un fournisseur chinois avant de payer
       </h1>
-      <p className="mt-5 text-[16.5px] leading-[1.65] text-zinc-600">
+      <p className="mt-5 text-[17.5px] leading-[1.65] text-zinc-600">
         12 vérifications simples qui évitent la plupart des arnaques et des
         mauvaises surprises. Cochez-les une par une avant d&apos;envoyer le
         moindre acompte.

@@ -116,7 +116,7 @@ export default function MobileMenu({ open, onClose }: Props) {
                     {/* Numéro */}
                     <span
                       className={cn(
-                        "w-6 shrink-0 text-[12px] font-bold uppercase tracking-[0.2em] transition",
+                        "w-6 shrink-0 text-[13px] font-bold uppercase tracking-[0.2em] transition",
                         active
                           ? "text-express-600"
                           : "text-zinc-400 group-hover:text-express-600",
@@ -137,7 +137,7 @@ export default function MobileMenu({ open, onClose }: Props) {
                       >
                         {link.label}
                       </p>
-                      <p className="mt-1 text-[13px] leading-snug text-zinc-500">
+                      <p className="mt-1 text-[15.5px] leading-snug text-zinc-500">
                         {link.subtitle}
                       </p>
                     </div>

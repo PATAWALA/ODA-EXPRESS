@@ -35,10 +35,10 @@ export default function NewsletterInlineForm() {
           strokeWidth={2}
         />
         <div>
-          <p className="text-[14px] font-bold text-emerald-900">
+          <p className="text-[15.5px] font-bold text-emerald-900">
             Vous êtes bien inscrit.
           </p>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-emerald-800">
+          <p className="mt-1 text-[13px] leading-relaxed text-emerald-800">
             Vous recevrez la prochaine veille directement dans votre boîte.
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function NewsletterInlineForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <label className="block">
-        <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
+        <span className="mb-2 block text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-500">
           Votre email
         </span>
         <input
@@ -58,12 +58,12 @@ export default function NewsletterInlineForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="votre@email.com"
-          className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[13.5px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+          className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[15.5px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
         />
       </label>
 
       {error && (
-        <p className="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-800">
+        <p className="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-800">
           {error}
         </p>
       )}
@@ -71,7 +71,7 @@ export default function NewsletterInlineForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="group inline-flex w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md disabled:opacity-60"
+        className="group inline-flex w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-5 py-4 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md disabled:opacity-60"
       >
         {state === "loading" ? "Inscription..." : "Je m'inscris"}
         <ArrowRight
@@ -80,7 +80,7 @@ export default function NewsletterInlineForm() {
         />
       </button>
 
-      <p className="text-center text-[11px] text-zinc-400">
+      <p className="text-center text-[13px] text-zinc-400">
         1 email par mois maximum. Désinscription en un clic.
       </p>
     </form>

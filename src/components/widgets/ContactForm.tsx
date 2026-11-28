@@ -214,10 +214,10 @@ export default function ContactForm() {
             />
           </span>
           <div>
-            <p className="text-[16px] font-bold text-emerald-900">
+            <p className="text-[17px] font-bold text-emerald-900">
               Demande envoyée.
             </p>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed text-emerald-800">
+            <p className="mt-1.5 text-[15.5px] leading-relaxed text-emerald-800">
               Votre projet a bien été transmis à notre équipe.
               {successImages.length > 0 &&
                 ` ${successImages.length} photo${
@@ -237,13 +237,13 @@ export default function ContactForm() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-[12px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2} />
           Rouvrir WhatsApp
         </a>
 
-        <p className="mt-4 text-center text-[11.5px] text-emerald-700">
+        <p className="mt-4 text-center text-[13px] text-emerald-700">
           Réponse sous 24 heures ouvrées · Sans engagement
         </p>
       </div>
@@ -302,14 +302,14 @@ export default function ContactForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
+          <label className="mb-2 block text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-500">
             Photos du produit{" "}
             <span className="font-medium normal-case tracking-normal text-zinc-400">
               (optionnel · {MAX_IMAGES} max)
             </span>
           </label>
 
-          <p className="mb-3 text-[11.5px] leading-relaxed text-zinc-500">
+          <p className="mb-3 text-[13px] leading-relaxed text-zinc-500">
             Ajoutez 1 à {MAX_IMAGES} photos d&apos;exemple du produit que vous
             recherchez. Formats acceptés : JPG, PNG, WebP, GIF ({MAX_SIZE_MB} Mo
             max par image).
@@ -331,7 +331,7 @@ export default function ContactForm() {
 
                   {img.uploading && (
                     <div className="absolute inset-0 flex items-center justify-center bg-navy-950/50">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-white">
+                      <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-white">
                         Envoi...
                       </span>
                     </div>
@@ -339,7 +339,7 @@ export default function ContactForm() {
 
                   {img.error && (
                     <div className="absolute inset-0 flex items-center justify-center bg-red-950/60 p-2">
-                      <span className="text-center text-[10px] font-bold leading-tight text-white">
+                      <span className="text-center text-[13px] font-bold leading-tight text-white">
                         Échec
                       </span>
                     </div>
@@ -368,7 +368,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 px-4 py-6 text-[12px] font-bold uppercase tracking-[0.1em] text-zinc-500 transition hover:border-navy-700 hover:bg-navy-50/50 hover:text-navy-900"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 px-4 py-6 text-[13px] font-bold uppercase tracking-[0.1em] text-zinc-500 transition hover:border-navy-700 hover:bg-navy-50/50 hover:text-navy-900"
             >
               <ImagePlus className="h-4 w-4" strokeWidth={2} />
               Ajouter une photo
@@ -392,13 +392,13 @@ export default function ContactForm() {
       </div>
 
       {error && (
-        <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-[12.5px] font-medium text-amber-800">
+        <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-800">
           {error}
         </p>
       )}
 
       <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] leading-relaxed text-zinc-400">
+        <p className="text-[13px] leading-relaxed text-zinc-400">
           Après l&apos;envoi, WhatsApp s&apos;ouvre avec votre demande
           pré-remplie
           {images.length > 0 && " et les liens vers vos photos"}.

@@ -46,7 +46,7 @@ export default function RealisationsPage() {
         <Container>
           <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:py-24">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+              <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
                 Nos réalisations
               </p>
 
@@ -58,7 +58,7 @@ export default function RealisationsPage() {
                 <span className="text-express-600">accompagnés.</span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
                 Camions, engins de chantier, machines industrielles, conteneurs
                 — découvrez un aperçu des marchandises que nos clients nous
                 confient régulièrement.
@@ -82,7 +82,7 @@ export default function RealisationsPage() {
         <section className="border-b border-zinc-200 bg-white py-16 sm:py-20">
           <Container>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+              <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
                 Projets phares
               </p>
               <h2 className="mt-5 text-[24px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[30px]">
@@ -107,7 +107,7 @@ export default function RealisationsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-navy-950/10 to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-2xl border border-white/30 bg-navy-950/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur">
+                    <span className="absolute left-4 top-4 rounded-2xl border border-white/30 bg-navy-950/70 px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur">
                       {item.category}
                     </span>
                   </div>
@@ -117,11 +117,11 @@ export default function RealisationsPage() {
                       {item.title}
                     </h3>
                     {item.description && (
-                      <p className="mt-3 text-[13.5px] leading-[1.75] text-zinc-600">
+                      <p className="mt-3 text-[15.5px] leading-[1.75] text-zinc-600">
                         {item.description}
                       </p>
                     )}
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400 transition group-hover:gap-2.5 group-hover:text-express-600">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-400 transition group-hover:gap-2.5 group-hover:text-express-600">
                       Voir le projet
                       <ArrowRight className="h-3 w-3" strokeWidth={2.5} />
                     </span>
@@ -137,7 +137,7 @@ export default function RealisationsPage() {
       <section className="border-b border-zinc-200 bg-zinc-50/50 py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
               Galerie complète
             </p>
             <h2 className="mt-5 text-[24px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[30px]">
@@ -152,7 +152,7 @@ export default function RealisationsPage() {
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 className={cn(
-                  "rounded-2xl border px-4 py-2 text-[12px] font-bold uppercase tracking-[0.08em] transition",
+                  "rounded-2xl border px-4 py-2 text-[13px] font-bold uppercase tracking-[0.08em] transition",
                   activeCategory === cat.id
                     ? "border-navy-900 bg-navy-900 text-white"
                     : "border-zinc-200 bg-white text-zinc-600 hover:border-navy-300 hover:text-navy-900",
@@ -164,7 +164,7 @@ export default function RealisationsPage() {
           </div>
 
           {loading ? (
-            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[13.5px] text-zinc-500">
+            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15.5px] text-zinc-500">
               Chargement...
             </p>
           ) : (
@@ -185,10 +185,10 @@ export default function RealisationsPage() {
                   />
                   <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent opacity-0 transition group-hover:opacity-100">
                     <div className="p-4">
-                      <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-express-400">
+                      <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
                         {item.category}
                       </p>
-                      <p className="mt-1.5 text-[14px] font-bold text-white">
+                      <p className="mt-1.5 text-[15.5px] font-bold text-white">
                         {item.title}
                       </p>
                     </div>
@@ -204,7 +204,7 @@ export default function RealisationsPage() {
           )}
 
           {!loading && filtered.length === 0 && (
-            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[14px] text-zinc-500">
+            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15.5px] text-zinc-500">
               Aucune réalisation dans cette catégorie pour l&apos;instant.
             </p>
           )}

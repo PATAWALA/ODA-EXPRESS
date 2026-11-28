@@ -16,7 +16,7 @@ export default function ContactPage() {
       <section className="border-b border-zinc-200 bg-white">
         <Container>
           <div className="mx-auto max-w-3xl py-16 sm:py-20 lg:py-24">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
               Contact
             </p>
 
@@ -24,7 +24,7 @@ export default function ContactPage() {
               Parlez-nous de votre projet
             </h1>
 
-            <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-zinc-600">
+            <p className="mt-5 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
               Remplissez le formulaire ci-dessous. Plus vous êtes précis sur le
               produit, la quantité et la destination, plus notre réponse sera
               rapide et adaptée.

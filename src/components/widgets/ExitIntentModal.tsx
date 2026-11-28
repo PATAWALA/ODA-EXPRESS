@@ -150,14 +150,14 @@ export default function ExitIntentModal() {
               >
                 Votre checklist est prête.
               </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-zinc-600">
+              <p className="mt-3 text-[17px] leading-relaxed text-zinc-600">
                 Merci ! Ouvrez-la maintenant et gardez-la sous la main avant
                 votre prochain paiement.
               </p>
               <Link
                 href="/checklist-fournisseur"
                 onClick={() => setOpen(false)}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
               >
                 Ouvrir la checklist
                 <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
@@ -168,7 +168,7 @@ export default function ExitIntentModal() {
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
                 <FileCheck2 className="h-5 w-5" strokeWidth={1.75} />
               </span>
-              <p className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-express-600">
+              <p className="mt-5 text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
                 Guide gratuit
               </p>
               <h2
@@ -177,7 +177,7 @@ export default function ExitIntentModal() {
               >
                 Évitez les arnaques : la checklist pour vérifier un fournisseur
               </h2>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-zinc-600">
+              <p className="mt-3 text-[15.5px] leading-relaxed text-zinc-600">
                 12 vérifications à faire avant de payer en Chine. Gratuit, en
                 lecture immédiate.
               </p>
@@ -192,12 +192,12 @@ export default function ExitIntentModal() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="votre@email.com"
-                  className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-[15px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+                  className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-[17px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
                 />
               </label>
 
               {error && (
-                <p role="alert" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12.5px] text-amber-800">
+                <p role="alert" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-800">
                   {error}
                 </p>
               )}
@@ -205,7 +205,7 @@ export default function ExitIntentModal() {
               <button
                 type="submit"
                 disabled={state === "loading"}
-                className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700 disabled:opacity-60"
+                className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700 disabled:opacity-60"
               >
                 {state === "loading" ? "Envoi..." : "Recevoir la checklist"}
                 <ArrowRight
@@ -214,7 +214,7 @@ export default function ExitIntentModal() {
                 />
               </button>
 
-              <p className="mt-3 text-center text-[11.5px] text-zinc-400">
+              <p className="mt-3 text-center text-[13px] text-zinc-400">
                 Pas de spam. Désinscription en un clic.
               </p>
             </form>

@@ -186,10 +186,10 @@ export default function PublicPartnerForm({
             />
           </span>
           <div className="flex-1">
-            <p className="text-[16px] font-bold text-emerald-900">
+            <p className="text-[17px] font-bold text-emerald-900">
               Bien reçu, merci !
             </p>
-            <p className="mt-1.5 text-[13.5px] leading-relaxed text-emerald-800">
+            <p className="mt-1.5 text-[15.5px] leading-relaxed text-emerald-800">
               « {createdName} » a été enregistré dans notre réseau. Nous vous
               recontacterons si besoin.
             </p>
@@ -205,7 +205,7 @@ export default function PublicPartnerForm({
             setSelectedType("supplier");
             setImages([]);
           }}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-[12px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700"
         >
           <Plus className="h-4 w-4" strokeWidth={2.5} />
           Enregistrer un autre partenaire
@@ -230,7 +230,7 @@ export default function PublicPartnerForm({
 
         {/* Type de partenaire */}
         <div>
-          <label className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
+          <label className="mb-2 block text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-500">
             Type de partenaire *
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -249,7 +249,7 @@ export default function PublicPartnerForm({
             >
               <span
                 className={
-                  "text-[12px] font-bold uppercase tracking-[0.08em] " +
+                  "text-[13px] font-bold uppercase tracking-[0.08em] " +
                   (selectedType === "supplier"
                     ? "text-navy-900"
                     : "text-zinc-500")
@@ -257,7 +257,7 @@ export default function PublicPartnerForm({
               >
                 Supplier
               </span>
-              <span className="text-[10px] leading-tight text-zinc-500">
+              <span className="text-[13px] leading-tight text-zinc-500">
                 Fournisseur / Usine
               </span>
             </button>
@@ -277,7 +277,7 @@ export default function PublicPartnerForm({
             >
               <span
                 className={
-                  "text-[12px] font-bold uppercase tracking-[0.08em] " +
+                  "text-[13px] font-bold uppercase tracking-[0.08em] " +
                   (selectedType === "logistic"
                     ? "text-navy-900"
                     : "text-zinc-500")
@@ -285,7 +285,7 @@ export default function PublicPartnerForm({
               >
                 Logistic
               </span>
-              <span className="text-[10px] leading-tight text-zinc-500">
+              <span className="text-[13px] leading-tight text-zinc-500">
                 Service logistique
               </span>
             </button>
@@ -294,13 +294,13 @@ export default function PublicPartnerForm({
 
         {/* Catégorie */}
         <div>
-          <label className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
+          <label className="mb-2 block text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-500">
             Catégorie
           </label>
           <select
             value={selectedSector}
             onChange={(e) => setSelectedSector(e.target.value)}
-            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[13.5px] text-navy-900 outline-none transition focus:border-navy-700"
+            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[15.5px] text-navy-900 outline-none transition focus:border-navy-700"
           >
             <option value="">— Aucune catégorie —</option>
             {filteredSectors.map((s) => (
@@ -366,13 +366,13 @@ export default function PublicPartnerForm({
 
         {/* Uploader fichiers */}
         <div className="border-t border-zinc-100 pt-5">
-          <label className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
+          <label className="mb-2 block text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-500">
             Fichiers produits{" "}
             <span className="font-medium normal-case tracking-normal text-zinc-400">
               (optionnel · illimité)
             </span>
           </label>
-          <p className="mb-3 text-[11.5px] leading-relaxed text-zinc-500">
+          <p className="mb-3 text-[13px] leading-relaxed text-zinc-500">
             Ajoutez des photos, PDF, documents, vidéos ou archives.
           </p>
 
@@ -396,7 +396,7 @@ export default function PublicPartnerForm({
                         className="h-5 w-5 text-zinc-400"
                         strokeWidth={1.75}
                       />
-                      <p className="line-clamp-2 break-all text-[9px] font-semibold leading-tight text-zinc-600">
+                      <p className="line-clamp-2 break-all text-[13px] font-semibold leading-tight text-zinc-600">
                         {item.fileName}
                       </p>
                     </div>
@@ -413,7 +413,7 @@ export default function PublicPartnerForm({
 
                   {item.error && (
                     <div className="absolute inset-0 flex items-center justify-center bg-red-950/60 p-1">
-                      <span className="text-center text-[9px] font-bold text-white">
+                      <span className="text-center text-[13px] font-bold text-white">
                         Échec
                       </span>
                     </div>
@@ -441,7 +441,7 @@ export default function PublicPartnerForm({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 px-4 py-4 text-[11.5px] font-bold uppercase tracking-[0.1em] text-zinc-500 transition hover:border-navy-700 hover:bg-navy-50/50 hover:text-navy-900"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-zinc-300 bg-zinc-50/50 px-4 py-4 text-[13px] font-bold uppercase tracking-[0.1em] text-zinc-500 transition hover:border-navy-700 hover:bg-navy-50/50 hover:text-navy-900"
           >
             <ImagePlus className="h-4 w-4" strokeWidth={2} />
             Ajouter des fichiers
@@ -460,7 +460,7 @@ export default function PublicPartnerForm({
           />
 
           {globalImageError && (
-            <p className="mt-2 text-[11px] text-red-700">
+            <p className="mt-2 text-[13px] text-red-700">
               {globalImageError}
             </p>
           )}
@@ -477,7 +477,7 @@ export default function PublicPartnerForm({
               className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
               strokeWidth={2}
             />
-            <p className="text-[12.5px] text-red-800">{error}</p>
+            <p className="text-[13px] text-red-800">{error}</p>
           </div>
         )}
 
@@ -492,7 +492,7 @@ export default function PublicPartnerForm({
             : "Enregistrer mes informations"}
         </button>
 
-        <p className="text-center text-[11px] text-zinc-400">
+        <p className="text-center text-[13px] text-zinc-400">
           Vos informations restent confidentielles et internes à ODA Sources.
         </p>
       </div>

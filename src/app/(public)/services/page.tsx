@@ -23,7 +23,7 @@ export default function ServicesPage() {
         <Container size="xl" className="relative">
           <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:py-28">
             <div>
-              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[12px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
+              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
                 Nos services
               </p>
 
@@ -58,7 +58,7 @@ export default function ServicesPage() {
 
           {/* Navigation rapide par ancres */}
           <div className="border-t border-navy-100/60 py-8">
-            <p className="mb-5 text-[12px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+            <p className="mb-5 text-[13px] font-bold uppercase tracking-[0.22em] text-zinc-400">
               Accès direct
             </p>
             <div className="flex flex-wrap gap-3">
@@ -66,9 +66,9 @@ export default function ServicesPage() {
                 <a
                   key={service.slug}
                   href={`#${service.slug}`}
-                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-[14px] font-semibold text-zinc-600 shadow-sm transition-all duration-300 hover:border-navy-300 hover:bg-navy-50/60 hover:text-navy-900 hover:shadow-md"
+                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-[15.5px] font-semibold text-zinc-600 shadow-sm transition-all duration-300 hover:border-navy-300 hover:bg-navy-50/60 hover:text-navy-900 hover:shadow-md"
                 >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-express-600">
+                  <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {service.title}
@@ -118,7 +118,7 @@ export default function ServicesPage() {
                   <div className={isEven ? "" : "lg:order-2"}>
                     <div className="space-y-6">
                       {service.paragraphs.map((paragraph, i) => (
-                        <p key={i} className="text-[16px] leading-[1.8] text-zinc-600">
+                        <p key={i} className="text-[17px] leading-[1.8] text-zinc-600">
                           {paragraph}
                         </p>
                       ))}
@@ -131,7 +131,7 @@ export default function ServicesPage() {
                           <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-express-500/15 to-express-600/10">
                             <Check className="h-3 w-3 text-express-600" strokeWidth={3} />
                           </span>
-                          <span className="text-[15.5px] leading-relaxed text-navy-900">
+                          <span className="text-[17px] leading-relaxed text-navy-900">
                             {feature}
                           </span>
                         </li>
@@ -151,7 +151,7 @@ export default function ServicesPage() {
 
                 {/* Méthode : 4 étapes */}
                 <div className="mt-16 border-t border-zinc-200/70 pt-14">
-                  <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+                  <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-zinc-400">
                     Notre méthode
                   </p>
 
@@ -161,18 +161,18 @@ export default function ServicesPage() {
                         <div aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gradient-to-br from-navy-200/40 to-transparent blur-xl transition-opacity duration-300 group-hover:from-express-200/50" />
 
                         <div className="relative flex items-center gap-2.5">
-                          <span className={"flex h-9 w-9 items-center justify-center rounded-2xl text-[12px] font-bold text-white shadow-sm " + (isEven ? "bg-gradient-to-br from-navy-700 to-navy-900" : "bg-gradient-to-br from-express-600 to-express-700")}>
+                          <span className={"flex h-9 w-9 items-center justify-center rounded-2xl text-[13px] font-bold text-white shadow-sm " + (isEven ? "bg-gradient-to-br from-navy-700 to-navy-900" : "bg-gradient-to-br from-express-600 to-express-700")}>
                             {String(stepIndex + 1).padStart(2, "0")}
                           </span>
-                          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                          <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-zinc-400">
                             Étape
                           </span>
                         </div>
 
-                        <h3 className="relative mt-5 text-[16px] font-bold tracking-tight text-navy-900">
+                        <h3 className="relative mt-5 text-[17px] font-bold tracking-tight text-navy-900">
                           {step.title}
                         </h3>
-                        <p className="relative mt-2.5 text-[14.5px] leading-relaxed text-zinc-600">
+                        <p className="relative mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
                           {step.description}
                         </p>
                       </div>
@@ -182,7 +182,7 @@ export default function ServicesPage() {
 
                 {/* Bénéfices */}
                 <div className="mt-16 border-t border-zinc-200/70 pt-14">
-                  <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+                  <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-zinc-400">
                     Ce que vous obtenez
                   </p>
 
@@ -191,10 +191,10 @@ export default function ServicesPage() {
                       <div key={benefit.title} className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:border-express-200 hover:shadow-[0_8px_28px_-12px_rgba(191,8,8,0.15)]">
                         <div aria-hidden className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-express-500 to-express-700" />
                         <div className="pl-4">
-                          <h3 className="text-[15.5px] font-bold tracking-tight text-navy-900">
+                          <h3 className="text-[17px] font-bold tracking-tight text-navy-900">
                             {benefit.title}
                           </h3>
-                          <p className="mt-2.5 text-[14px] leading-relaxed text-zinc-600">
+                          <p className="mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
                             {benefit.description}
                           </p>
                         </div>
@@ -205,7 +205,7 @@ export default function ServicesPage() {
 
                 {/* CTA */}
                 <div className="mt-16 flex flex-col items-start gap-4 border-t border-zinc-200/70 pt-12 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[16px] text-zinc-600">
+                  <p className="text-[17px] text-zinc-600">
                     Un projet lié à ce service ?
                   </p>
 
@@ -227,7 +227,7 @@ export default function ServicesPage() {
 
         <Container size="xl" className="relative">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[12px] font-bold uppercase tracking-[0.22em] text-express-400">
+            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-400">
               Prochaine étape
             </p>
 
@@ -237,7 +237,7 @@ export default function ServicesPage() {
               votre chaîne d&apos;import.
             </h2>
 
-            <p className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-navy-200">
+            <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-navy-200">
               Décrivez-nous votre produit, votre volume ou votre projet. Nous
               vous répondons sous 24 heures ouvrées avec une solution claire.
             </p>

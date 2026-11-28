@@ -35,7 +35,7 @@ export default function Footer() {
               className="h-auto w-[200px]"
             />
 
-            <p className="mt-6 max-w-xs text-[14.5px] leading-relaxed text-navy-200">
+            <p className="mt-6 max-w-xs text-[15.5px] leading-relaxed text-navy-200">
               Votre partenaire stratégique pour vos opérations en Chine.{" "}
               <strong className="font-semibold text-white">
                 Sourcing, contrôle qualité, shipping
@@ -44,7 +44,7 @@ export default function Footer() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="rounded-2xl border border-white/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-white/80">
+              <span className="rounded-2xl border border-white/15 px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.15em] text-white/80">
                 Chine 🇨🇳
               </span>
             </div>
@@ -52,7 +52,7 @@ export default function Footer() {
 
           {/* Colonne 2 : navigation */}
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-express-400">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
               Navigation
             </p>
             <ul className="mt-5 space-y-3">
@@ -60,7 +60,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[14.5px] text-navy-200 transition hover:text-white"
+                    className="text-[15.5px] text-navy-200 transition hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -71,7 +71,7 @@ export default function Footer() {
 
           {/* Colonne 3 : services */}
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-express-400">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
               Nos services
             </p>
             <ul className="mt-5 space-y-3">
@@ -79,7 +79,7 @@ export default function Footer() {
                 <li key={service}>
                   <Link
                     href="/services"
-                    className="text-[14.5px] text-navy-200 transition hover:text-white"
+                    className="text-[15.5px] text-navy-200 transition hover:text-white"
                   >
                     {service}
                   </Link>
@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* Colonne 4 : contact */}
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-express-400">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
               Contact direct
             </p>
 
@@ -100,7 +100,7 @@ export default function Footer() {
                   href="https://wa.me/8619515660197"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 text-[14.5px] text-navy-200 transition hover:text-white"
+                  className="group flex items-start gap-3 text-[15.5px] text-navy-200 transition hover:text-white"
                 >
                   <PhoneCall
                     className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
@@ -110,7 +110,7 @@ export default function Footer() {
                     <span className="block font-semibold text-white">
                       +86 195 1566 0197
                     </span>
-                    <span className="mt-0.5 block text-[12.5px] text-navy-300">
+                    <span className="mt-0.5 block text-[13px] text-navy-300">
                       WhatsApp · réponse sous 24 h
                     </span>
                   </span>
@@ -120,7 +120,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:odaxpress10@gmail.com"
-                  className="flex items-start gap-3 text-[14.5px] text-navy-200 transition hover:text-white"
+                  className="flex items-start gap-3 text-[15.5px] text-navy-200 transition hover:text-white"
                 >
                   <Mail
                     className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
@@ -130,7 +130,7 @@ export default function Footer() {
                 </a>
               </li>
 
-              <li className="flex items-start gap-3 text-[14.5px] text-navy-200">
+              <li className="flex items-start gap-3 text-[15.5px] text-navy-200">
                 <MapPin
                   className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
                   strokeWidth={1.75}
@@ -138,7 +138,7 @@ export default function Footer() {
                 <span>Chine 🇨🇳</span>
               </li>
 
-              <li className="flex items-start gap-3 text-[14.5px] text-navy-200">
+              <li className="flex items-start gap-3 text-[15.5px] text-navy-200">
                 <Clock
                   className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
                   strokeWidth={1.75}
@@ -162,7 +162,7 @@ export default function Footer() {
 
         {/* Barre légale */}
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[12.5px] text-navy-300">
+          <p className="text-[13px] text-navy-300">
             © {new Date().getFullYear()} ODA SOURCES IMPORT & EXPORT CO.,
             LIMITED.{" "}
             <Link
@@ -172,7 +172,7 @@ export default function Footer() {
               Tous droits réservés.
             </Link>
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] text-navy-300">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-navy-300">
             <Link href="/mentions-legales" className="transition hover:text-white">
               Mentions légales
             </Link>

@@ -43,7 +43,7 @@ export default function GalleryLightbox({
       onClick={onClose}
     >
       {/* Compteur */}
-      <div className="absolute left-6 top-6 z-10 text-[12px] font-bold uppercase tracking-[0.2em] text-white/70">
+      <div className="absolute left-6 top-6 z-10 text-[13px] font-bold uppercase tracking-[0.2em] text-white/70">
         {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
       </div>
 
@@ -106,10 +106,10 @@ export default function GalleryLightbox({
 
         {/* Titre en bas */}
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy-950/90 to-transparent px-6 py-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-express-400">
+          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
             {current.category}
           </p>
-          <p className="mt-2 text-[16px] font-bold text-white">
+          <p className="mt-2 text-[17px] font-bold text-white">
             {current.title}
           </p>
         </div>

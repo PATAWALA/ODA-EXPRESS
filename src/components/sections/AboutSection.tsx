@@ -28,7 +28,7 @@ export default function AboutSection() {
               <p className="text-[20px] font-bold leading-none text-navy-900">
                 +500
               </p>
-              <p className="mt-1.5 text-[11px] uppercase tracking-[0.15em] text-zinc-500">
+              <p className="mt-1.5 text-[13px] uppercase tracking-[0.15em] text-zinc-500">
                 projets accompagnés
               </p>
             </div>
@@ -36,7 +36,7 @@ export default function AboutSection() {
 
           {/* Contenu */}
           <div className="order-1 lg:order-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
               À propos d&apos;ODA Sources
             </p>
 
@@ -50,14 +50,14 @@ export default function AboutSection() {
               </span>
             </h2>
 
-            <p className="mt-7 max-w-xl text-[15px] leading-[1.75] text-zinc-600">
+            <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
               ODA SOURCES IMPORT & EXPORT CO., LIMITED est une société
               spécialisée dans le sourcing, l&apos;import-export et
               l&apos;accompagnement des opérations commerciales
               internationales, avec une présence permanente en Chine 🇨🇳.
             </p>
 
-            <p className="mt-4 max-w-xl text-[15px] leading-[1.75] text-zinc-600">
+            <p className="mt-4 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
               Nous accompagnons les commerçants, distributeurs, industriels
               et investisseurs africains dans leurs approvisionnements en
               Chine, avec transparence, rigueur et maîtrise des risques.
@@ -69,7 +69,7 @@ export default function AboutSection() {
                   <dt className="text-[22px] font-bold tracking-tight text-navy-900">
                     {stat.value}
                   </dt>
-                  <dd className="mt-1 text-[11.5px] leading-snug text-zinc-500">
+                  <dd className="mt-1 text-[13px] leading-snug text-zinc-500">
                     {stat.label}
                   </dd>
                 </div>
@@ -79,7 +79,7 @@ export default function AboutSection() {
             <div className="mt-10">
               <Link
                 href="/a-propos"
-                className="group inline-flex items-center gap-2 rounded-2xl border border-navy-900 bg-white px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-navy-50"
+                className="group inline-flex items-center gap-2 rounded-2xl border border-navy-900 bg-white px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-navy-50"
               >
                 En savoir plus
                 <ArrowRight

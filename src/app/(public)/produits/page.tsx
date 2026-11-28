@@ -50,7 +50,7 @@ export default function ProduitsPage() {
         <Container size="xl" className="relative">
           <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:py-28">
             <div>
-              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[12px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
+              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
                 Catalogue
               </p>
               <h1 className="mt-6 text-[38px] leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[48px] lg:text-[56px]">
@@ -97,7 +97,7 @@ export default function ProduitsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Rechercher un produit ou une catégorie..."
-                className="w-full rounded-2xl border border-zinc-200 bg-white py-3.5 pl-12 pr-4 text-[15px] text-navy-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+                className="w-full rounded-2xl border border-zinc-200 bg-white py-3.5 pl-12 pr-4 text-[17px] text-navy-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
               />
             </div>
 
@@ -123,15 +123,15 @@ export default function ProduitsPage() {
           {/* Grille */}
           <div className="mt-14">
             {loading ? (
-              <p className="rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15px] text-zinc-500 shadow-sm">
+              <p className="rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[17px] text-zinc-500 shadow-sm">
                 Chargement...
               </p>
             ) : filtered.length === 0 ? (
               <div className="rounded-2xl border border-navy-100 bg-gradient-to-br from-white via-navy-50/40 to-express-50/40 p-10 text-center shadow-sm">
-                <p className="text-[16px] font-semibold text-navy-900">
+                <p className="text-[17px] font-semibold text-navy-900">
                   Aucun produit ne correspond à votre recherche.
                 </p>
-                <p className="mt-2 text-[14.5px] text-zinc-500">
+                <p className="mt-2 text-[15.5px] text-zinc-500">
                   Vous ne trouvez pas votre produit ? Envoyez-nous le lien,
                   nous le sourçons pour vous.
                 </p>
@@ -158,7 +158,7 @@ export default function ProduitsPage() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-navy-950/10 to-transparent opacity-60 transition group-hover:opacity-100" />
                         <div className="absolute left-3 top-3">
-                          <span className="rounded-2xl border border-white/30 bg-navy-950/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur">
+                          <span className="rounded-2xl border border-white/30 bg-navy-950/70 px-2.5 py-1 text-[13px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur">
                             {product.category}
                           </span>
                         </div>
@@ -167,7 +167,7 @@ export default function ProduitsPage() {
 
                     <div className="flex flex-col p-6">
                       {product.brand && (
-                        <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-express-600">
+                        <p className="text-[13px] font-bold uppercase tracking-[0.15em] text-express-600">
                           {product.brand}
                         </p>
                       )}
@@ -176,7 +176,7 @@ export default function ProduitsPage() {
                       </h3>
 
                       {product.description && (
-                        <p className="mt-2.5 text-[14.5px] leading-relaxed text-zinc-600">
+                        <p className="mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
                           {product.description}
                         </p>
                       )}
@@ -184,7 +184,7 @@ export default function ProduitsPage() {
                       {product.items.length > 0 && (
                         <ul className="mt-5 space-y-2 border-t border-zinc-200/80 pt-5">
                           {product.items.slice(0, 3).map((item) => (
-                            <li key={item} className="flex gap-2.5 text-[14px] leading-relaxed text-zinc-600">
+                            <li key={item} className="flex gap-2.5 text-[15.5px] leading-relaxed text-zinc-600">
                               <span className="mt-2 h-1 w-1 shrink-0 bg-gradient-to-br from-express-500 to-express-700" />
                               {item}
                             </li>

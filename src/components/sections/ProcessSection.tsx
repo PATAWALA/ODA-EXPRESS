@@ -32,13 +32,13 @@ export default function ProcessSection() {
     <section className="bg-zinc-50 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-[11.5px] font-bold uppercase tracking-[0.22em] text-express-600">
+          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
             Notre méthode
           </p>
           <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[42px]">
             Quatre étapes, un seul interlocuteur.
           </h2>
-          <p className="mt-4 text-[16.5px] leading-[1.65] text-zinc-600">
+          <p className="mt-4 text-[17.5px] leading-[1.65] text-zinc-600">
             Vous savez toujours où en est votre commande, et vous gardez la
             main sur chaque décision.
           </p>
@@ -57,13 +57,13 @@ export default function ProcessSection() {
                 <step.icon className="h-5 w-5" strokeWidth={1.6} />
               </span>
               <div className="min-w-0 pt-1.5">
-                <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-zinc-400">
                   Étape {i + 1}
                 </p>
                 <h3 className="mt-1 text-[19px] font-bold tracking-tight text-navy-900">
                   {step.title}
                 </h3>
-                <p className="mt-2 max-w-xl text-[15.5px] leading-[1.65] text-zinc-600">
+                <p className="mt-2 max-w-xl text-[17px] leading-[1.65] text-zinc-600">
                   {step.description}
                 </p>
               </div>

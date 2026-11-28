@@ -43,10 +43,10 @@ export default function GallerySection() {
               {/* Overlay au survol */}
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent opacity-0 transition group-hover:opacity-100">
                 <div className="p-4">
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-express-400">
+                  <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
                     {item.category}
                   </p>
-                  <p className="mt-1.5 text-[14px] font-bold text-white">
+                  <p className="mt-1.5 text-[15.5px] font-bold text-white">
                     {item.title}
                   </p>
                 </div>
@@ -64,13 +64,13 @@ export default function GallerySection() {
 
         {/* CTA bas de section */}
         <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <p className="text-[14px] text-zinc-600">
+          <p className="text-[15.5px] text-zinc-600">
             Un projet similaire à nous confier ?
           </p>
 
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 rounded-2xl border border-navy-900 bg-white px-5 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-navy-50"
+            className="group inline-flex items-center gap-2 rounded-2xl border border-navy-900 bg-white px-5 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-navy-50"
           >
             Se faire accompagner
             <ArrowRight

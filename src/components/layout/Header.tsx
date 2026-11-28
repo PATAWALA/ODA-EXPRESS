@@ -61,7 +61,7 @@ export default function Header() {
             {/* CTA principal mobile */}
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-4 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md"
             >
               Se faire accompagner
             </Link>
@@ -80,7 +80,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative text-[15px] font-semibold tracking-tight transition",
+                    "relative text-[17px] font-semibold tracking-tight transition",
                     active
                       ? "text-navy-900"
                       : "text-zinc-600 hover:text-navy-900",
@@ -116,7 +116,7 @@ export default function Header() {
               <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-express-600" />
 
               {/* Tooltip au survol */}
-              <span className="pointer-events-none absolute -bottom-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-2xl border border-navy-100 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-navy-900 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 lg:block">
+              <span className="pointer-events-none absolute -bottom-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-2xl border border-navy-100 bg-white px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-navy-900 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 lg:block">
                 S&apos;abonner
               </span>
             </Link>

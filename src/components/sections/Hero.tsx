@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* ---------- Texte ---------- */}
           <div className="lg:col-span-7">
-            <p className="animate-[oda-fade-up_.6s_ease-out_both] text-[11.5px] font-bold uppercase tracking-[0.22em] text-express-600">
+            <p className="animate-[oda-fade-up_.6s_ease-out_both] text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
               Sourcing · Contrôle qualité · Shipping
             </p>
 
@@ -24,7 +24,7 @@ export default function Hero() {
               <span className="text-express-600">de l&apos;usine à votre porte.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl animate-[oda-fade-up_.6s_.16s_ease-out_both] text-[16.5px] leading-[1.65] text-zinc-600">
+            <p className="mt-6 max-w-xl animate-[oda-fade-up_.6s_.16s_ease-out_both] text-[17.5px] leading-[1.65] text-zinc-600">
               Nous trouvons et vérifions vos fournisseurs, négocions pour vous,
               contrôlons la qualité sur place et organisons l&apos;expédition
               jusqu&apos;en Afrique. Vous payez en confiance.
@@ -61,10 +61,10 @@ export default function Hero() {
                 <MapPin className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <span>
-                <span className="block text-[13px] font-bold text-navy-900">
+                <span className="block text-[15.5px] font-bold text-navy-900">
                   Présents en Chine
                 </span>
-                <span className="block text-[12px] text-zinc-500">
+                <span className="block text-[13px] text-zinc-500">
                   Visites d&apos;usines avant tout paiement
                 </span>
               </span>
@@ -79,7 +79,7 @@ export default function Hero() {
               <dt className="font-display text-[28px] font-medium tracking-tight text-navy-900 sm:text-[32px]">
                 {s.value}
               </dt>
-              <dd className="mt-1 text-[13.5px] text-zinc-500">{s.label}</dd>
+              <dd className="mt-1 text-[15.5px] text-zinc-500">{s.label}</dd>
             </div>
           ))}
         </dl>

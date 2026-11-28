@@ -73,7 +73,7 @@ export default function AProposPage() {
         <Container className="relative">
           <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:py-24">
             <div>
-              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
+              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
                 À propos
               </p>
 
@@ -87,7 +87,7 @@ export default function AProposPage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
                 ODA SOURCES IMPORT & EXPORT CO., LIMITED est une société
                 spécialisée dans le sourcing, l&apos;import-export et
                 l&apos;accompagnement des opérations commerciales
@@ -139,7 +139,7 @@ export default function AProposPage() {
                   <dt className="relative text-[26px] font-bold tracking-tight text-navy-900 sm:text-[30px]">
                     {stat.value}
                   </dt>
-                  <dd className="relative mt-1.5 text-[12.5px] leading-snug text-zinc-500">
+                  <dd className="relative mt-1.5 text-[13px] leading-snug text-zinc-500">
                     {stat.label}
                   </dd>
                   <div
@@ -167,7 +167,7 @@ export default function AProposPage() {
         <Container className="relative">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+              <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
                 Notre entreprise
               </p>
               <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[34px]">
@@ -176,7 +176,7 @@ export default function AProposPage() {
                 sur le terrain
               </h2>
 
-              <div className="mt-7 space-y-5 text-[14.5px] leading-[1.75] text-zinc-600">
+              <div className="mt-7 space-y-5 text-[15.5px] leading-[1.75] text-zinc-600">
                 <p>
                   ODA SOURCES s&apos;appuie sur plus de trois années
                   d&apos;expérience pratique dans le sourcing en Chine. Cette
@@ -251,13 +251,13 @@ export default function AProposPage() {
                   />
                 </div>
                 <div className="px-3 py-5 text-center">
-                  <p className="text-[16px] font-bold tracking-tight text-navy-900">
+                  <p className="text-[17px] font-bold tracking-tight text-navy-900">
                     DA Olivier
                   </p>
-                  <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-express-600">
+                  <p className="mt-1.5 text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
                     Fondateur
                   </p>
-                  <p className="mt-2 text-[12px] leading-relaxed text-zinc-500">
+                  <p className="mt-2 text-[13px] leading-relaxed text-zinc-500">
                     Entrepreneur burkinabè établi en Chine
                   </p>
                 </div>
@@ -265,14 +265,14 @@ export default function AProposPage() {
 
               {/* Texte fondateur */}
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+                <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
                   Notre fondateur
                 </p>
                 <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[34px]">
                   DA Olivier
                 </h2>
 
-                <div className="mt-7 space-y-5 text-[14.5px] leading-[1.75] text-zinc-600">
+                <div className="mt-7 space-y-5 text-[15.5px] leading-[1.75] text-zinc-600">
                   <p>
                     ODA SOURCES IMPORT & EXPORT CO., LIMITED a été fondée par
                     DA Olivier, entrepreneur burkinabè établi en Chine et
@@ -328,7 +328,7 @@ export default function AProposPage() {
             </div>
 
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+              <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
                 Notre équipe
               </p>
               <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[34px]">
@@ -337,7 +337,7 @@ export default function AProposPage() {
                 à vos côtés à chaque étape.
               </h2>
 
-              <div className="mt-7 space-y-5 text-[14.5px] leading-[1.75] text-zinc-600">
+              <div className="mt-7 space-y-5 text-[15.5px] leading-[1.75] text-zinc-600">
                 <p>
                   Notre force, c&apos;est une présence permanente au cœur des
                   écosystèmes industriels et commerciaux chinois. Nous allons
@@ -365,7 +365,7 @@ export default function AProposPage() {
                         strokeWidth={2.5}
                       />
                     </span>
-                    <span className="text-[14px] leading-relaxed text-navy-900">
+                    <span className="text-[15.5px] leading-relaxed text-navy-900">
                       {point}
                     </span>
                   </li>
@@ -397,7 +397,7 @@ export default function AProposPage() {
               <h3 className="relative mt-6 text-[22px] font-bold tracking-tight text-navy-900">
                 Notre mission
               </h3>
-              <p className="relative mt-5 text-[14.5px] leading-[1.75] text-zinc-600">
+              <p className="relative mt-5 text-[15.5px] leading-[1.75] text-zinc-600">
                 Simplifier et structurer les échanges commerciaux entre la
                 Chine et les marchés internationaux, en apportant à nos clients
                 une présence locale et un accompagnement à chaque étape de
@@ -420,7 +420,7 @@ export default function AProposPage() {
               <h3 className="relative mt-6 text-[22px] font-bold tracking-tight text-navy-900">
                 Notre vision
               </h3>
-              <p className="relative mt-5 text-[14.5px] leading-[1.75] text-zinc-600">
+              <p className="relative mt-5 text-[15.5px] leading-[1.75] text-zinc-600">
                 Faire de ODA SOURCES IMPORT & EXPORT un acteur reconnu des
                 échanges commerciaux entre la Chine, l&apos;Afrique et le reste
                 du monde. À travers notre présence en Chine, nous souhaitons
@@ -448,7 +448,7 @@ export default function AProposPage() {
 
         <Container className="relative">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
               Nos valeurs
             </p>
             <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[34px]">
@@ -479,10 +479,10 @@ export default function AProposPage() {
                     <value.icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
 
-                  <h3 className="relative mt-5 text-[15px] font-bold tracking-tight text-navy-900">
+                  <h3 className="relative mt-5 text-[17px] font-bold tracking-tight text-navy-900">
                     {value.title}
                   </h3>
-                  <p className="relative mt-2.5 text-[13px] leading-relaxed text-zinc-600">
+                  <p className="relative mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
                     {value.description}
                   </p>
 
@@ -511,7 +511,7 @@ export default function AProposPage() {
         <Container className="relative">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-400">
+              <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-400">
                 Ce qui nous distingue
               </p>
               <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-white sm:text-[34px]">
@@ -535,7 +535,7 @@ export default function AProposPage() {
                         strokeWidth={2.5}
                       />
                     </span>
-                    <span className="text-[14px] leading-relaxed text-navy-100">
+                    <span className="text-[15.5px] leading-relaxed text-navy-100">
                       {point}
                     </span>
                   </li>
@@ -549,7 +549,7 @@ export default function AProposPage() {
                 className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-gradient-to-br from-express-500/20 via-navy-500/10 to-transparent blur-3xl"
               />
 
-              <p className="relative text-[11px] font-bold uppercase tracking-[0.22em] text-express-400">
+              <p className="relative text-[13px] font-bold uppercase tracking-[0.22em] text-express-400">
                 Prêt à démarrer ?
               </p>
               <h3 className="relative mt-5 text-[24px] font-bold leading-tight tracking-tight text-white sm:text-[28px]">
@@ -557,7 +557,7 @@ export default function AProposPage() {
                 <br />
                 projet d&apos;import.
               </h3>
-              <p className="relative mt-5 text-[14px] leading-[1.75] text-navy-200">
+              <p className="relative mt-5 text-[15.5px] leading-[1.75] text-navy-200">
                 Nous répondons sous 24 heures ouvrées avec une solution claire
                 et un devis précis.
               </p>
@@ -577,7 +577,7 @@ export default function AProposPage() {
 
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-white transition hover:border-white/40 hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-5 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition hover:border-white/40 hover:bg-white/10"
                 >
                   Voir nos services
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />

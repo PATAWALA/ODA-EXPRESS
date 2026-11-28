@@ -50,16 +50,16 @@ export default function WhatsAppFloat() {
       {open && (
         <div className="mb-3 w-72 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl">
           <div className="border-b border-zinc-200 bg-white px-5 py-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-express-600">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
               ODA SOURCES
             </p>
-            <p className="mt-1 text-[14px] font-bold text-navy-900">
+            <p className="mt-1 text-[15.5px] font-bold text-navy-900">
               Bonjour, comment pouvons-nous vous aider ?
             </p>
           </div>
 
           <div className="p-5">
-            <p className="text-[13px] leading-relaxed text-zinc-600">
+            <p className="text-[15.5px] leading-relaxed text-zinc-600">
               Envoyez-nous votre besoin, votre produit ou votre projet. Nous
               répondons sous 24 h.
             </p>
@@ -68,7 +68,7 @@ export default function WhatsAppFloat() {
               href="https://wa.me/8619515660197?text=Bonjour%20ODA%20SOURCES%2C%20je%20souhaite%20discuter%20de%20mon%20projet."
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700"
             >
               <Send className="h-3.5 w-3.5" strokeWidth={2} />
               Ouvrir WhatsApp

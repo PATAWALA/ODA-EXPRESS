@@ -30,13 +30,13 @@ export default async function ActualitesPage() {
 
           <Container className="relative">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
+              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
                 Actualités
               </p>
               <h1 className="mt-6 text-[32px] font-bold tracking-tight text-navy-900">
                 Aucun article pour l&apos;instant
               </h1>
-              <p className="mt-4 text-[14px] text-zinc-600">
+              <p className="mt-4 text-[15.5px] text-zinc-600">
                 Les articles seront publiés très prochainement. Inscrivez-vous
                 pour être prévenu.
               </p>
@@ -70,7 +70,7 @@ export default async function ActualitesPage() {
         <Container className="relative">
           <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:py-24">
             <div>
-              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
+              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
                 Actualités & guides
               </p>
 
@@ -82,7 +82,7 @@ export default async function ActualitesPage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
                 Guides pratiques, actualités logistiques et retours
                 d&apos;expérience terrain. Tout ce qu&apos;il faut savoir pour
                 importer en toute confiance.
@@ -113,7 +113,7 @@ export default async function ActualitesPage() {
         />
 
         <Container className="relative">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
+          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
             À la une
           </p>
 
@@ -136,7 +136,7 @@ export default async function ActualitesPage() {
 
             <div className="flex flex-col justify-between gap-6 p-6 sm:p-10">
               <div>
-                <div className="flex flex-wrap items-center gap-4 text-[10.5px] font-bold uppercase tracking-[0.2em]">
+                <div className="flex flex-wrap items-center gap-4 text-[13px] font-bold uppercase tracking-[0.2em]">
                   <span className="rounded-2xl bg-express-600 px-2.5 py-1 text-white">
                     {featured.category}
                   </span>
@@ -150,12 +150,12 @@ export default async function ActualitesPage() {
                   {featured.title}
                 </h2>
 
-                <p className="mt-4 text-[14px] leading-[1.75] text-zinc-600">
+                <p className="mt-4 text-[15.5px] leading-[1.75] text-zinc-600">
                   {featured.excerpt}
                 </p>
               </div>
 
-              <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.1em] text-express-600 transition group-hover:gap-3">
+              <span className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em] text-express-600 transition group-hover:gap-3">
                 Lire l&apos;article
                 <ArrowRight
                   className="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
@@ -201,28 +201,28 @@ export default async function ActualitesPage() {
 
                     {/* Badge catégorie */}
                     <div className="absolute left-3 top-3">
-                      <span className="rounded-2xl border border-white/30 bg-navy-950/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur">
+                      <span className="rounded-2xl border border-white/30 bg-navy-950/70 px-2.5 py-1 text-[13px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur">
                         {article.category}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-zinc-400">
                       <span>{article.date}</span>
                       <span>·</span>
                       <span>{article.readTime}</span>
                     </div>
 
-                    <h3 className="mt-3 text-[15.5px] font-bold leading-tight tracking-tight text-navy-900 transition group-hover:text-express-600">
+                    <h3 className="mt-3 text-[17px] font-bold leading-tight tracking-tight text-navy-900 transition group-hover:text-express-600">
                       {article.title}
                     </h3>
 
-                    <p className="mt-3 flex-1 text-[13px] leading-relaxed text-zinc-600">
+                    <p className="mt-3 flex-1 text-[15.5px] leading-relaxed text-zinc-600">
                       {article.excerpt}
                     </p>
 
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400 transition-all group-hover:gap-2.5 group-hover:text-express-600">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.15em] text-zinc-400 transition-all group-hover:gap-2.5 group-hover:text-express-600">
                       Lire
                       <ArrowRight
                         className="h-3 w-3 transition group-hover:translate-x-0.5"

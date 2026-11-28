@@ -54,7 +54,7 @@ export default function ProductRequestCTA() {
         <div className="mx-auto max-w-6xl">
           {/* En-tête */}
           <div className="mx-auto max-w-2xl text-center">
-            <p className="inline-flex items-center rounded-2xl border border-navy-100 bg-white/80 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
+            <p className="inline-flex items-center rounded-2xl border border-navy-100 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
               Produit introuvable ?
             </p>
             <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[34px]">
@@ -64,7 +64,7 @@ export default function ProductRequestCTA() {
                 qui n&apos;est pas dans la liste ?
               </span>
             </h2>
-            <p className="mt-5 text-[14.5px] leading-[1.75] text-zinc-600">
+            <p className="mt-5 text-[15.5px] leading-[1.75] text-zinc-600">
               Nous sourçons tout type de produit depuis la Chine. Envoyez-nous
               votre demande, nous trouvons le fournisseur, négocions et
               livrons à votre entrepôt.
@@ -90,15 +90,15 @@ export default function ProductRequestCTA() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-700 to-navy-900 text-white shadow-md transition-all duration-300 group-hover:scale-105 group-hover:from-express-600 group-hover:to-express-700 group-hover:shadow-[0_8px_20px_-8px_rgba(191,8,8,0.5)]">
                       <step.icon className="h-4 w-4" strokeWidth={1.75} />
                     </span>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-express-600">
+                    <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
                       Étape {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <h3 className="relative mt-5 text-[15px] font-bold tracking-tight text-navy-900">
+                  <h3 className="relative mt-5 text-[17px] font-bold tracking-tight text-navy-900">
                     {step.title}
                   </h3>
-                  <p className="relative mt-2.5 text-[13px] leading-relaxed text-zinc-600">
+                  <p className="relative mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
                     {step.description}
                   </p>
 
@@ -116,7 +116,7 @@ export default function ProductRequestCTA() {
           <div className="mt-14 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)] sm:w-64"
+              className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-8 py-4 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)] sm:w-64"
             >
               Envoyer ma demande
               <ArrowRight
@@ -129,14 +129,14 @@ export default function ProductRequestCTA() {
               href="https://wa.me/8619515660197?text=Bonjour%20ODA%20SOURCES%2C%20je%20recherche%20un%20produit%20sp%C3%A9cifique."
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-600 bg-white px-8 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-emerald-700 shadow-sm transition-all duration-300 hover:bg-emerald-50 hover:shadow-[0_8px_24px_-12px_rgba(5,150,105,0.4)] sm:w-64"
+              className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-600 bg-white px-8 py-4 text-[13px] font-bold uppercase tracking-[0.1em] text-emerald-700 shadow-sm transition-all duration-300 hover:bg-emerald-50 hover:shadow-[0_8px_24px_-12px_rgba(5,150,105,0.4)] sm:w-64"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={2} />
               WhatsApp
             </Link>
           </div>
 
-          <p className="mt-6 text-center text-[12px] text-zinc-500">
+          <p className="mt-6 text-center text-[13px] text-zinc-500">
             Réponse sous 24 heures ouvrées · Sans engagement
           </p>
         </div>
