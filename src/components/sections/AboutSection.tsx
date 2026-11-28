@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import { ArrowRight, MapPin } from "lucide-react";
 
 const STATS = [
   { value: "+3 ans", label: "d'expérience terrain" },
@@ -10,87 +10,95 @@ const STATS = [
 
 export default function AboutSection() {
   return (
-    <section className="bg-white py-20 sm:py-24 lg:py-28">
-      <Container>
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-          {/* Image équipe */}
-          <div className="relative order-2 lg:order-1">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-zinc-200 shadow-[0_30px_70px_-25px_rgba(1,18,52,0.25)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/team/equipe-showroom.jpeg"
-                alt="Notre équipe en Chine"
-                className="h-full w-full object-cover"
+    <section className="bg-zinc-50 py-20 sm:py-28">
+      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
+        {/* ---------- Photos ---------- */}
+        <div className="relative lg:col-span-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-200 lg:aspect-[5/4]">
+            <Image
+              src="/team/equipe-showroom.jpeg"
+              alt="L'équipe ODA Sources en Chine"
+              fill
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="object-cover"
+            />
+          </div>
+
+          {/* Seconde photo : le fondateur */}
+          <figure className="absolute -bottom-10 right-3 w-[36%] overflow-hidden rounded-2xl border-4 border-zinc-50 bg-white shadow-xl sm:right-6 lg:-right-4">
+            <div className="relative aspect-[4/5]">
+              <Image
+                src="/team/fondateur-showroom-auto.jpeg"
+                alt="Da Olivier, fondateur d'ODA Sources"
+                fill
+                sizes="(min-width: 1024px) 280px, 44vw"
+                className="object-cover"
               />
             </div>
-
-            <div className="absolute -bottom-5 -right-5 hidden rounded-2xl border border-zinc-200 bg-white px-5 py-4 shadow-xl lg:block">
-              <p className="text-[20px] lg:text-[22.5px] font-bold leading-none text-navy-900">
-                +500
-              </p>
-              <p className="mt-1.5 text-[13px] uppercase tracking-[0.15em] text-zinc-500">
-                projets accompagnés
-              </p>
-            </div>
-          </div>
-
-          {/* Contenu */}
-          <div className="order-1 lg:order-2">
-            <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
-              À propos d&apos;ODA Sources
-            </p>
-
-            <h2 className="mt-6 text-[30px] font-bold leading-[1.15] tracking-tight text-navy-900 sm:text-[38px] lg:text-[44px]">
-              Une expertise
-              <br />
-              construite sur le terrain,
-              <br />
-              <span className="text-express-600">
-                au cœur de la Chine.
+            <figcaption className="px-4 py-3">
+              <span className="block text-[15px] font-bold text-navy-900">
+                Da Olivier
               </span>
-            </h2>
-
-            <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
-              ODA SOURCES IMPORT & EXPORT CO., LIMITED est une société
-              spécialisée dans le sourcing, l&apos;import-export et
-              l&apos;accompagnement des opérations commerciales
-              internationales, avec une présence permanente en Chine 🇨🇳.
-            </p>
-
-            <p className="mt-4 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
-              Nous accompagnons les commerçants, distributeurs, industriels
-              et investisseurs africains dans leurs approvisionnements en
-              Chine, avec transparence, rigueur et maîtrise des risques.
-            </p>
-
-            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-zinc-200 pt-8">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="text-[22px] lg:text-[24.5px] font-bold tracking-tight text-navy-900">
-                    {stat.value}
-                  </dt>
-                  <dd className="mt-1 text-[13px] leading-snug text-zinc-500">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-10">
-              <Link
-                href="/a-propos"
-                className="group inline-flex items-center gap-2 rounded-2xl border border-navy-900 bg-white px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-navy-50"
-              >
-                En savoir plus
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
-                  strokeWidth={2.5}
-                />
-              </Link>
-            </div>
-          </div>
+              <span className="block text-[13px] text-zinc-500">Fondateur</span>
+            </figcaption>
+          </figure>
         </div>
-      </Container>
+
+        {/* ---------- Texte ---------- */}
+        <div className="mt-6 lg:col-span-6 lg:mt-0 lg:pl-6">
+          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
+            À propos d&apos;ODA Sources
+          </p>
+
+          <h2 className="mt-4 font-display text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[44px] lg:text-[54px]">
+            Une expertise construite sur le terrain,{" "}
+            <span className="text-express-600">au cœur de la Chine.</span>
+          </h2>
+
+          <p className="mt-7 text-[17.5px] leading-[1.7] text-zinc-600 lg:text-[19.5px]">
+            ODA SOURCES IMPORT &amp; EXPORT CO., LIMITED est une société
+            spécialisée dans le sourcing, l&apos;import-export et
+            l&apos;accompagnement des opérations commerciales internationales.
+          </p>
+          <p className="mt-4 text-[17.5px] leading-[1.7] text-zinc-600 lg:text-[19.5px]">
+            Nous accompagnons les commerçants, distributeurs, industriels et
+            investisseurs africains dans leurs approvisionnements en Chine, avec
+            transparence, rigueur et maîtrise des risques.
+          </p>
+
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-navy-900 ring-1 ring-zinc-200">
+            <MapPin className="h-4 w-4 text-express-600" strokeWidth={2} />
+            Présence permanente en Chine
+          </p>
+
+          <dl className="mt-10 grid grid-cols-3 gap-3 sm:gap-4">
+            {STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5"
+              >
+                <dt className="font-display text-[26px] font-medium tracking-tight text-navy-900 sm:text-[32px]">
+                  {stat.value}
+                </dt>
+                <dd className="mt-1 text-[14px] leading-snug text-zinc-500 sm:text-[15px]">
+                  {stat.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <Link
+            href="/a-propos"
+            className="group mt-10 inline-flex items-center gap-2 rounded-xl border border-navy-900 bg-white px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-navy-900 transition hover:bg-navy-900 hover:text-white"
+          >
+            En savoir plus
+            <ArrowRight
+              className="h-4 w-4 transition group-hover:translate-x-0.5"
+              strokeWidth={2.5}
+            />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
