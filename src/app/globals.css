@@ -23,6 +23,8 @@
   --color-express-700: #a00606;
   --color-express-800: #840a0a;
   --color-express-900: #6d0f0f;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
 }
 
 html {
@@ -101,13 +103,6 @@ body {
 
 .gradient-red {
   background-image: linear-gradient(135deg, #bf0808 0%, #a00606 100%);
-}
-
-.text-gradient-navy {
-  background-image: linear-gradient(135deg, #011234 0%, #01215b 60%, #bf0808 130%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* ---------- Sélection ---------- */

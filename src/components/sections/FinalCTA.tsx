@@ -11,7 +11,7 @@ export default function FinalCTA() {
             Prêt à démarrer ?
           </p>
 
-          <h2 className="mt-6 text-[28px] font-bold leading-[1.15] tracking-tight text-white sm:text-[38px] lg:text-[44px]">
+          <h2 className="mt-6 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-white sm:text-[42px] lg:text-[50px]">
             Parlons de votre prochain
             <br />
             projet d&apos;import depuis la Chine.
@@ -27,7 +27,7 @@ export default function FinalCTA() {
               href="/contact"
               variant="white"
               size="lg"
-              className="group min-w-[210px] shadow-lg"
+              className="group min-w-[210px] rounded-xl"
             >
               Se faire accompagner
               <ArrowRight
@@ -40,7 +40,7 @@ export default function FinalCTA() {
               href="https://wa.me/8619515660197"
               variant="whatsapp"
               size="lg"
-              className="min-w-[210px] shadow-lg"
+              className="min-w-[210px] rounded-xl"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={2} />
               Écrire sur WhatsApp

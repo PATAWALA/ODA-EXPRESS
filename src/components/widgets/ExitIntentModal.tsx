@@ -1,10 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, X, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, FileCheck2, X } from "lucide-react";
 import { saveLead } from "@/lib/leads";
 
-const STORAGE_KEY = "oda-exit-intent-shown";
+/**
+ * Capture d'email « checklist fournisseur ».
+ * - Jamais au chargement : apparaît quand le visiteur a lu la moitié de la page,
+ *   ou (ordinateur) quand il va quitter l'onglet, après au moins 10 s de visite.
+ * - Une seule fois par semaine par visiteur.
+ * - Mobile : volet discret en bas. Ordinateur : fenêtre centrée avec photo.
+ */
+const STORAGE_KEY = "oda-checklist-popup-at";
+const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const MIN_TIME_MS = 10_000;
+
+function recentlyShown(): boolean {
+  try {
+    const at = Number(localStorage.getItem(STORAGE_KEY));
+    return Boolean(at) && Date.now() - at < COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+}
 
 export default function ExitIntentModal() {
   const [open, setOpen] = useState(false);
@@ -13,43 +33,51 @@ export default function ExitIntentModal() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (sessionStorage.getItem(STORAGE_KEY) === "1") return;
+    if (recentlyShown()) return;
 
-    let hasTriggered = false;
+    const start = Date.now();
+    let fired = false;
 
     function trigger() {
-      if (hasTriggered) return;
-      hasTriggered = true;
-      sessionStorage.setItem(STORAGE_KEY, "1");
+      if (fired) return;
+      fired = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      } catch {
+        /* ignore */
+      }
       setOpen(true);
     }
 
-    function onMouseLeave(event: MouseEvent) {
-      if (event.clientY <= 0) trigger();
+    function onScroll() {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const ratio = window.scrollY / scrollable;
+      if (ratio >= 0.5 && Date.now() - start >= MIN_TIME_MS) trigger();
     }
 
-    const timer = window.setTimeout(trigger, 20_000);
+    function onMouseOut(e: MouseEvent) {
+      if (e.clientY <= 0 && !e.relatedTarget && Date.now() - start >= MIN_TIME_MS) {
+        trigger();
+      }
+    }
 
-    document.addEventListener("mouseleave", onMouseLeave);
-
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("mouseout", onMouseOut);
     return () => {
-      document.removeEventListener("mouseleave", onMouseLeave);
-      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("mouseout", onMouseOut);
     };
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
     function onEsc(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
     }
     window.addEventListener("keydown", onEsc);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onEsc);
-    };
+    return () => window.removeEventListener("keydown", onEsc);
   }, [open]);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -61,7 +89,11 @@ export default function ExitIntentModal() {
     setError(null);
     setState("loading");
 
-    const result = await saveLead({ email, source: "exit-intent" });
+    const result = await saveLead({
+      email,
+      source: "exit-intent",
+      metadata: { offer: "checklist-fournisseur" },
+    });
     if (!result.ok) {
       setError(result.error ?? "Une erreur est survenue.");
       setState("idle");
@@ -74,104 +106,98 @@ export default function ExitIntentModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/85 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-navy-950/40 sm:items-center sm:bg-navy-950/60 sm:px-4"
       onClick={() => setOpen(false)}
+      role="presentation"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="checklist-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-2xl"
+        className="relative flex w-full max-w-3xl animate-[oda-fade-up_.4s_ease-out_both] overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
       >
-        {/* Halo bleu en haut à droite */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br from-navy-100/70 via-express-50/40 to-transparent blur-3xl"
-        />
+        {/* Photo (ordinateur) */}
+        <div className="relative hidden w-[42%] shrink-0 sm:block">
+          <Image
+            src="/realisations/conteneurs-msc.jpeg"
+            alt=""
+            fill
+            sizes="320px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-navy-950/30" />
+        </div>
 
-        {/* Halo rouge en bas à gauche */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-gradient-to-tr from-express-100/60 via-navy-50/30 to-transparent blur-3xl"
-        />
-
-        {/* En-tête avec dégradé subtil */}
-        <div className="relative flex items-center justify-between border-b border-navy-100/60 bg-gradient-to-b from-navy-50/40 to-white px-6 py-4">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
-            <Sparkles className="h-3 w-3" strokeWidth={2} />
-            Avant de partir
-          </p>
-
+        <div className="relative flex-1 p-6 sm:p-9">
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Fermer"
-            className="flex h-8 w-8 items-center justify-center rounded-2xl text-zinc-400 transition hover:bg-white hover:text-navy-900 hover:shadow-sm"
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl text-zinc-400 transition hover:bg-zinc-100 hover:text-navy-900"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
-        </div>
 
-        <div className="relative p-8">
           {state === "done" ? (
-            <div className="text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-emerald-100/60 shadow-[0_8px_24px_-12px_rgba(5,150,105,0.4)]">
-                <CheckCircle2
-                  className="h-6 w-6 text-emerald-700"
-                  strokeWidth={1.75}
-                />
-              </div>
-              <p className="mt-6 text-[18px] font-bold tracking-tight text-navy-900">
-                Merci, vous êtes bien inscrit.
-              </p>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-zinc-600">
-                Vous recevrez nos prochains guides et opportunités d&apos;import
-                directement dans votre boîte.
-              </p>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="mt-6 inline-flex items-center justify-center rounded-2xl border border-navy-900 bg-white px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-navy-50 hover:shadow-md"
+            <div className="py-4">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} />
+              </span>
+              <h2
+                id="checklist-title"
+                className="mt-5 font-display text-[26px] font-medium leading-tight text-navy-900"
               >
-                Fermer
-              </button>
+                Votre checklist est prête.
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-zinc-600">
+                Merci ! Ouvrez-la maintenant et gardez-la sous la main avant
+                votre prochain paiement.
+              </p>
+              <Link
+                href="/checklist-fournisseur"
+                onClick={() => setOpen(false)}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
+              >
+                Ouvrir la checklist
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-700 to-navy-900 text-white shadow-md">
-                <Mail className="h-5 w-5" strokeWidth={1.75} />
-              </div>
-
-              <h2 className="mt-6 text-[22px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[24px]">
-                Ne manquez aucune
-                <br />
-                <span className="bg-gradient-to-r from-navy-900 via-navy-700 to-express-600 bg-clip-text text-transparent">
-                  opportunité d&apos;import.
-                </span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
+                <FileCheck2 className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <p className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-express-600">
+                Guide gratuit
+              </p>
+              <h2
+                id="checklist-title"
+                className="mt-2 font-display text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-navy-900 sm:text-[30px]"
+              >
+                Évitez les arnaques : la checklist pour vérifier un fournisseur
               </h2>
-
-              <p className="mt-4 text-[13.5px] leading-relaxed text-zinc-600">
-                Recevez nos guides pratiques, nouveautés produits et conseils
-                logistiques Chine — Afrique, une fois par mois maximum.
+              <p className="mt-3 text-[14.5px] leading-relaxed text-zinc-600">
+                12 vérifications à faire avant de payer en Chine. Gratuit, en
+                lecture immédiate.
               </p>
 
-              <div className="mt-6">
-                <label className="block">
-                  <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
-                    Votre email
-                  </span>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="votre@email.com"
-                    className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[13.5px] text-navy-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
-                  />
-                </label>
-              </div>
+              <label className="mt-5 block">
+                <span className="sr-only">Votre email</span>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="votre@email.com"
+                  className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-[15px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+                />
+              </label>
 
               {error && (
-                <p className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-800">
+                <p role="alert" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12.5px] text-amber-800">
                   {error}
                 </p>
               )}
@@ -179,16 +205,16 @@ export default function ExitIntentModal() {
               <button
                 type="submit"
                 disabled={state === "loading"}
-                className="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)] disabled:opacity-60"
+                className="group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-6 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700 disabled:opacity-60"
               >
-                {state === "loading" ? "Envoi..." : "Je m'inscris"}
+                {state === "loading" ? "Envoi..." : "Recevoir la checklist"}
                 <ArrowRight
-                  className="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
+                  className="h-4 w-4 transition group-hover:translate-x-0.5"
                   strokeWidth={2.5}
                 />
               </button>
 
-              <p className="mt-4 text-center text-[11px] text-zinc-400">
+              <p className="mt-3 text-center text-[11.5px] text-zinc-400">
                 Pas de spam. Désinscription en un clic.
               </p>
             </form>

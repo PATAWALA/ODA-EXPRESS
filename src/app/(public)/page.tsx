@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
-import TrustBar from "@/components/sections/TrustBar";
 import ServicesSection from "@/components/sections/ServicesSection";
 import SectorsSection from "@/components/sections/SectorsSection";
 import ProcessSection from "@/components/sections/ProcessSection";
@@ -38,7 +37,6 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <TrustBar />
       <ServicesSection />
       <SectorsSection />
       <ProcessSection />
