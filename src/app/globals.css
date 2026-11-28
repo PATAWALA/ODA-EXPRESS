@@ -113,3 +113,21 @@ body {
   color: #ffffff;
 }
 
+
+/* Défilé horizontal aligné sur la grille du site (le contenu déborde à droite) */
+.oda-bleed {
+  padding-inline: 1.25rem;
+  scroll-padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .oda-bleed {
+    padding-inline: 2rem;
+    scroll-padding-inline: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .oda-bleed {
+    padding-inline: max(3rem, calc((100vw - 1320px) / 2 + 3rem));
+    scroll-padding-inline: max(3rem, calc((100vw - 1320px) / 2 + 3rem));
+  }
+}
