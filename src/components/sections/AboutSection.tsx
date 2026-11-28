@@ -24,9 +24,10 @@ export default function AboutSection() {
             Une équipe sur place, en Chine.
           </h2>
           <p className="mt-6 max-w-xl text-[17.5px] leading-[1.7] text-zinc-600 lg:text-[19.5px]">
-            ODA Sources accompagne les commerçants, distributeurs, industriels
-            et investisseurs africains dans leurs achats en Chine, avec
-            transparence, rigueur et maîtrise des risques.
+            ODA SOURCES IMPORT &amp; EXPORT CO., LIMITED est une société spécialisée dans le sourcing, l&apos;import-export et l&apos;accompagnement des opérations commerciales internationales, avec une présence permanente en Chine 🇨🇳.
+          </p>
+          <p className="mt-4 max-w-xl text-[17.5px] leading-[1.7] text-zinc-600 lg:text-[19.5px]">
+            Nous accompagnons les commerçants, distributeurs, industriels et investisseurs africains dans leurs approvisionnements en Chine, avec transparence, rigueur et maîtrise des risques.
           </p>
           <Link
             href="/a-propos"
