@@ -124,7 +124,8 @@ export async function saveArticleAction(id: string | null, formData: FormData) {
 
 export async function deleteArticleAction(id: string) {
   const supabase = await createClient();
-  await supabase.from("articles").delete().eq("id", id);
+  const { error } = await supabase.from("articles").delete().eq("id", id);
+  if (error) throw new Error("Suppression impossible");
   revalidatePath("/admin/articles");
   revalidatePath("/actualites");
 }
@@ -220,7 +221,8 @@ export async function saveProductAction(id: string | null, formData: FormData) {
 
 export async function deleteProductAction(id: string) {
   const supabase = await createClient();
-  await supabase.from("products").delete().eq("id", id);
+  const { error } = await supabase.from("products").delete().eq("id", id);
+  if (error) throw new Error("Suppression impossible");
   revalidatePath("/admin/produits");
   revalidatePath("/produits");
 }
@@ -257,7 +259,8 @@ export async function saveRealisationAction(id: string | null, formData: FormDat
 
 export async function deleteRealisationAction(id: string) {
   const supabase = await createClient();
-  await supabase.from("realisations").delete().eq("id", id);
+  const { error } = await supabase.from("realisations").delete().eq("id", id);
+  if (error) throw new Error("Suppression impossible");
   revalidatePath("/admin/realisations");
   revalidatePath("/realisations");
 }
@@ -266,13 +269,15 @@ export async function deleteRealisationAction(id: string) {
 
 export async function updateLeadStatusAction(id: string, status: string) {
   const supabase = await createClient();
-  await supabase.from("leads").update({ status }).eq("id", id);
+  const { error } = await supabase.from("leads").update({ status }).eq("id", id);
+  if (error) throw new Error("Mise à jour impossible");
   revalidatePath("/admin/leads");
 }
 
 export async function deleteLeadAction(id: string) {
   const supabase = await createClient();
-  await supabase.from("leads").delete().eq("id", id);
+  const { error } = await supabase.from("leads").delete().eq("id", id);
+  if (error) throw new Error("Suppression impossible");
   revalidatePath("/admin/leads");
 }
 
@@ -419,16 +424,18 @@ export async function uploadImageAction(formData: FormData) {
 
 export async function updateProjectStatusAction(id: string, status: string) {
   const supabase = await createClient();
-  await supabase
+  const { error } = await supabase
     .from("projects")
     .update({ status, updated_at: new Date().toISOString() })
     .eq("id", id);
+  if (error) throw new Error("Mise à jour impossible");
   revalidatePath("/admin/projects");
 }
 
 export async function deleteProjectAction(id: string) {
   const supabase = await createClient();
-  await supabase.from("projects").delete().eq("id", id);
+  const { error } = await supabase.from("projects").delete().eq("id", id);
+  if (error) throw new Error("Suppression impossible");
   revalidatePath("/admin/projects");
 }
 

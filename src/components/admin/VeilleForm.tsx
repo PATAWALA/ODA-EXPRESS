@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Mail, Check, AlertCircle } from "lucide-react";
 import { Input, Textarea } from "@/components/ui/Input";
 import { sendMonthlyDigestAction } from "@/app/admin/actions";
+import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 
 export default function VeilleForm() {
   const [state, setState] = useState<{
@@ -12,26 +14,30 @@ export default function VeilleForm() {
     success: string | null;
   }>({ loading: false, error: null, success: null });
 
-  async function handleSubmit(formData: FormData) {
-    if (
-      !confirm(
-        "Envoyer la veille import à TOUS les contacts inscrits ? (action irréversible)",
-      )
-    ) {
-      return;
-    }
+  const toast = useToast();
+  const [pending, setPending] = useState<FormData | null>(null);
 
+  // Étape 1 : on n'envoie rien tout de suite, on demande confirmation.
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPending(new FormData(e.currentTarget));
+  }
+
+  // Étape 2 : envoi réel après confirmation.
+  async function handleConfirm() {
+    if (!pending) return;
+    const formData = pending;
     setState({ loading: true, error: null, success: null });
     const result = await sendMonthlyDigestAction(formData);
+    setPending(null);
 
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });
+      toast.error("Veille non envoyée", result.error);
     } else {
-      setState({
-        loading: false,
-        error: null,
-        success: result?.success ?? "Veille envoyée.",
-      });
+      const message = result?.success ?? "Veille envoyée.";
+      setState({ loading: false, error: null, success: message });
+      toast.success("Veille envoyée", message);
     }
   }
 
@@ -52,7 +58,7 @@ export default function VeilleForm() {
         </div>
       </div>
 
-      <form action={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <Input
           label="Mois de la veille"
           name="month"
@@ -146,7 +152,23 @@ export default function VeilleForm() {
             {state.loading ? "Envoi en cours..." : "Envoyer à tous les contacts"}
           </button>
         </div>
+        <p className="text-right text-[11.5px] text-zinc-500">
+          Avant l&apos;envoi, vous verrez un récapitulatif pour confirmer.
+        </p>
       </form>
+
+      <ConfirmDialog
+        open={pending !== null}
+        onClose={() => !state.loading && setPending(null)}
+        onConfirm={handleConfirm}
+        title="Envoyer la veille à tous les contacts ?"
+        message="L'email part immédiatement vers toutes les personnes inscrites à la newsletter. Vous ne pourrez pas l'annuler ni le modifier après l'envoi. Relisez bien le texte avant de confirmer."
+        confirmLabel="Oui, envoyer"
+        cancelLabel="Revenir relire"
+        variant="default"
+        loading={state.loading}
+        loadingLabel="Envoi en cours..."
+      />
     </div>
   );
 }

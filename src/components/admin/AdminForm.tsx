@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Input, Textarea, Select } from "@/components/ui/Input";
 import SlugField from "./SlugField";
 import ImageUploader from "./ImageUploader";
+import { useToast } from "./toast/ToastProvider";
 
 interface Field {
   name: string;
@@ -40,15 +41,25 @@ export default function AdminForm({
   fields,
   saveAction,
 }: AdminFormProps) {
+  const toast = useToast();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError(null);
+    // L'action redirige en cas de succès : on prépare le message de réussite
+    // qui s'affichera sur la page suivante, et on l'annule si une erreur survient.
+    toast.flash(
+      "success",
+      "Enregistré avec succès",
+      "Vos modifications sont sauvegardées. Si l'élément est publié, il est déjà visible sur le site.",
+    );
     const result = await saveAction(formData);
     if (result?.error) {
+      toast.clearFlash();
       setError(result.error);
+      toast.error("Enregistrement impossible", result.error);
       setLoading(false);
     }
   }

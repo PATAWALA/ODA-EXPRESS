@@ -23,6 +23,7 @@ import PartnerModal from "./PartnerModal";
 import SectorsManager from "./SectorsManager";
 import PartnerQRModal from "./PartnerQRModal";
 import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 import { deletePartnerAction } from "@/app/admin/actions";
 import type {
   PartnerWithSector,
@@ -55,6 +56,7 @@ export default function PartnersManager({
   stats,
 }: PartnersManagerProps) {
   const router = useRouter();
+  const toast = useToast();
 
   const [search, setSearch] = useState("");
   const [activeType, setActiveType] = useState<TypeFilter>("all");
@@ -137,9 +139,13 @@ export default function PartnersManager({
     const result = await deletePartnerAction(deletingPartner.id);
     setDeleting(false);
     if (result?.error) {
-      console.error(result.error);
+      toast.error("Suppression impossible", result.error);
       return;
     }
+    toast.success(
+      "Partenaire supprimé",
+      `« ${deletingPartner.name} » a été retiré de votre annuaire.`,
+    );
     setDeletingPartner(null);
     router.refresh();
   }
@@ -147,7 +153,10 @@ export default function PartnersManager({
   /* ------- Export CSV ------- */
   function exportCSV() {
     if (filtered.length === 0) {
-      alert("Aucun partenaire à exporter.");
+      toast.warning(
+        "Rien à exporter",
+        "Aucun partenaire ne correspond à vos filtres actuels. Retirez un filtre puis réessayez.",
+      );
       return;
     }
 
@@ -200,6 +209,10 @@ export default function PartnersManager({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    toast.success(
+      "Export prêt",
+      `${filtered.length} partenaire${filtered.length > 1 ? "s" : ""} exporté${filtered.length > 1 ? "s" : ""} dans un fichier CSV, ouvrable avec Excel. Cherchez-le dans vos Téléchargements.`,
+    );
   }
 
   return (

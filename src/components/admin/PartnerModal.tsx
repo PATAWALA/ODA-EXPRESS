@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Input, Textarea } from "@/components/ui/Input";
 import PartnerLogoUploader from "./PartnerLogoUploader";
+import { useToast } from "./toast/ToastProvider";
 import {
   savePartnerAction,
   createPartnerSectorAction,
@@ -39,6 +40,7 @@ export default function PartnerModal({
   sectors: initialSectors,
 }: PartnerModalProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const toast = useToast();
   const [sectors, setSectors] = useState<PartnerSector[]>(initialSectors);
   const [showNewSector, setShowNewSector] = useState(false);
   const [newSectorName, setNewSectorName] = useState("");
@@ -87,9 +89,16 @@ export default function PartnerModal({
     const result = await savePartnerAction(partner?.id ?? null, formData);
     if (result?.error) {
       setState({ loading: false, error: result.error });
+      toast.error("Fiche non enregistrée", result.error);
       return;
     }
     setState({ loading: false, error: null });
+    toast.success(
+      partner ? "Fiche partenaire mise à jour" : "Partenaire ajouté",
+      partner
+        ? "Les modifications sont enregistrées."
+        : "La fiche est dans votre annuaire. Ouvrez-la pour y ajouter des photos ou des fichiers.",
+    );
     onSaved();
     onClose();
   }
@@ -113,6 +122,11 @@ export default function PartnerModal({
       setCreatingSector(false);
       return;
     }
+
+    toast.success(
+      "Catégorie créée",
+      `« ${name} » est maintenant sélectionnée pour ce partenaire.`,
+    );
 
     if (result?.sector) {
       setSectors((prev) =>

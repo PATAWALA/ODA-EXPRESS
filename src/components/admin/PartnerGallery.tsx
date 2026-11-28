@@ -15,6 +15,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { deletePartnerProductAction } from "@/app/admin/actions";
+import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 import type { PartnerProduct } from "@/lib/supabase/types";
 
 interface PartnerGalleryProps {
@@ -77,19 +79,31 @@ export default function PartnerGallery({
   const [items, setItems] = useState(products);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  const toast = useToast();
 
   async function handleDelete(productId: string) {
-    if (!confirm("Supprimer ce fichier ?")) return;
+    setPendingDelete(productId);
+  }
+
+  async function confirmDelete() {
+    const productId = pendingDelete;
+    if (!productId) return;
 
     setDeleting(productId);
     const result = await deletePartnerProductAction(productId, partnerId);
     setDeleting(null);
+    setPendingDelete(null);
 
     if (result?.error) {
-      alert(result.error);
+      toast.error("Fichier non supprimé", result.error);
       return;
     }
 
+    toast.success(
+      "Fichier supprimé",
+      "Il a été retiré de la galerie de ce partenaire.",
+    );
     setItems((prev) => prev.filter((p) => p.id !== productId));
     if (lightbox !== null) setLightbox(null);
   }
@@ -218,6 +232,17 @@ export default function PartnerGallery({
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        onClose={() => !deleting && setPendingDelete(null)}
+        onConfirm={confirmDelete}
+        title="Supprimer ce fichier ?"
+        message="Le fichier sera retiré de la galerie de ce partenaire. Cette action est définitive."
+        confirmLabel="Supprimer le fichier"
+        variant="danger"
+        loading={deleting !== null}
+      />
     </>
   );
 }

@@ -21,6 +21,7 @@ import PartnerModal from "./PartnerModal";
 import PartnerGallery from "./PartnerGallery";
 import PartnerProductsUploader from "./PartnerProductsUploader";
 import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 import {
   addPartnerProductAction,
   deletePartnerAction,
@@ -54,6 +55,7 @@ export default function PartnerDetail({
 }: PartnerDetailProps) {
   const router = useRouter();
 
+  const toast = useToast();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -68,22 +70,36 @@ export default function PartnerDetail({
     setDeleting(false);
 
     if (result?.error) {
-      alert(result.error);
+      toast.error("Suppression impossible", result.error);
       return;
     }
 
+    toast.flash(
+      "success",
+      "Partenaire supprimé",
+      `« ${partner.name} » et ses fichiers ont été retirés de votre annuaire.`,
+    );
     router.push("/admin/partners");
     router.refresh();
   }
 
   async function handleProductUploaded(url: string) {
-    await addPartnerProductAction(partner.id, url);
+    const result = await addPartnerProductAction(partner.id, url);
+    if (result && "error" in result && result.error) {
+      toast.error("Fichier non ajouté", result.error);
+      return;
+    }
+    toast.success(
+      "Fichier ajouté",
+      "Il apparaît dans la galerie de ce partenaire.",
+    );
     router.refresh();
   }
 
   function copyWeChat() {
     if (!partner.wechat) return;
     navigator.clipboard.writeText(partner.wechat);
+    toast.success("WeChat copié", "Collez-le dans l'application WeChat pour contacter ce partenaire.");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

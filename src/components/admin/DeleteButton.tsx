@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 
 interface DeleteButtonProps {
   action: () => Promise<void>;
@@ -15,6 +16,7 @@ export default function DeleteButton({
   title,
   label = "Supprimer",
 }: DeleteButtonProps) {
+  const toast = useToast();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -22,6 +24,17 @@ export default function DeleteButton({
     setLoading(true);
     try {
       await action();
+      toast.success(
+        "Élément supprimé",
+        title
+          ? `« ${title} » a été retiré définitivement.`
+          : "L'élément a été retiré définitivement.",
+      );
+    } catch {
+      toast.error(
+        "Suppression impossible",
+        "Rien n'a été supprimé. Vérifiez votre connexion et réessayez.",
+      );
     } finally {
       setLoading(false);
       setOpen(false);

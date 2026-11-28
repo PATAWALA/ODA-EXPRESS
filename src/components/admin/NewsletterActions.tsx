@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Share2, Check, AlertCircle } from "lucide-react";
 import { sendRecommendationEmailAction } from "@/app/admin/actions";
+import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 
 export default function NewsletterActions() {
   const [state, setState] = useState<{
@@ -11,26 +13,21 @@ export default function NewsletterActions() {
     success: string | null;
   }>({ loading: false, error: null, success: null });
 
-  async function handleSend() {
-    if (
-      !confirm(
-        "Envoyer l'email de recommandation à TOUS les contacts inscrits ?",
-      )
-    ) {
-      return;
-    }
+  const toast = useToast();
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
+  async function handleSend() {
     setState({ loading: true, error: null, success: null });
     const result = await sendRecommendationEmailAction();
+    setConfirmOpen(false);
 
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });
+      toast.error("Email non envoyé", result.error);
     } else {
-      setState({
-        loading: false,
-        error: null,
-        success: result?.success ?? "Email envoyé.",
-      });
+      const message = result?.success ?? "Email envoyé.";
+      setState({ loading: false, error: null, success: message });
+      toast.success("Email envoyé", message);
     }
   }
 
@@ -72,15 +69,31 @@ export default function NewsletterActions() {
 
           <button
             type="button"
-            onClick={handleSend}
+            onClick={() => setConfirmOpen(true)}
             disabled={state.loading}
             className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-emerald-700 disabled:opacity-60"
           >
             <Share2 className="h-3.5 w-3.5" strokeWidth={2} />
             {state.loading ? "Envoi en cours..." : "Envoyer maintenant"}
           </button>
+          <p className="mt-2 text-[11.5px] text-zinc-500">
+            Une confirmation vous sera demandée avant l&apos;envoi.
+          </p>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onClose={() => !state.loading && setConfirmOpen(false)}
+        onConfirm={handleSend}
+        title="Envoyer à tous les contacts ?"
+        message="L'email de recommandation part immédiatement vers toutes les personnes inscrites. L'envoi ne peut pas être annulé."
+        confirmLabel="Oui, envoyer"
+        cancelLabel="Pas maintenant"
+        variant="default"
+        loading={state.loading}
+        loadingLabel="Envoi en cours..."
+      />
     </div>
   );
 }

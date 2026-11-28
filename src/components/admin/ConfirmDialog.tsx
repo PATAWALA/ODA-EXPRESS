@@ -9,11 +9,13 @@ interface ConfirmDialogProps {
   onClose: () => void;
   onConfirm: () => void;
   title?: string;
-  message?: string;
+  message?: React.ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
   variant?: "danger" | "default";
   loading?: boolean;
+  /** Texte du bouton pendant l'action (par défaut : « Suppression... »). */
+  loadingLabel?: string;
 }
 
 export default function ConfirmDialog({
@@ -26,6 +28,7 @@ export default function ConfirmDialog({
   cancelLabel = "Annuler",
   variant = "danger",
   loading = false,
+  loadingLabel = "Suppression...",
 }: ConfirmDialogProps) {
   useEffect(() => {
     if (!open) return;
@@ -106,7 +109,7 @@ export default function ConfirmDialog({
                 : "bg-navy-900 hover:bg-navy-800",
             )}
           >
-            {loading ? "Suppression..." : confirmLabel}
+            {loading ? loadingLabel : confirmLabel}
           </button>
         </div>
       </div>

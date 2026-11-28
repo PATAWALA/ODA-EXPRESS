@@ -16,6 +16,8 @@ import {
   updatePartnerSectorAction,
 } from "@/app/admin/actions";
 import type { PartnerSector } from "@/lib/supabase/types";
+import ConfirmDialog from "./ConfirmDialog";
+import { useToast } from "./toast/ToastProvider";
 
 interface SectorWithCount extends PartnerSector {
   partners_count: number;
@@ -34,6 +36,10 @@ export default function SectorsManager({
   sectors: initialSectors,
   onChanged,
 }: SectorsManagerProps) {
+  const toast = useToast();
+  const [pendingDelete, setPendingDelete] = useState<SectorWithCount | null>(
+    null,
+  );
   const [sectors, setSectors] = useState(initialSectors);
   const [newName, setNewName] = useState("");
   const [creating, setCreating] = useState(false);
@@ -87,6 +93,7 @@ export default function SectorsManager({
         ),
       );
     }
+    toast.success("Secteur créé", `« ${name} » est disponible pour classer vos partenaires.`);
     setNewName("");
     setCreating(false);
     onChanged();
@@ -113,6 +120,7 @@ export default function SectorsManager({
         .map((s) => (s.id === id ? { ...s, name } : s))
         .sort((a, b) => a.name.localeCompare(b.name)),
     );
+    toast.success("Secteur renommé", `Il s'appelle maintenant « ${name} ».`);
     setEditingId(null);
     setEditingName("");
     setBusyId(null);
@@ -128,17 +136,24 @@ export default function SectorsManager({
       );
       return;
     }
-    if (!confirm(`Supprimer définitivement le secteur « ${sector.name} » ?`))
-      return;
+    setPendingDelete(sector);
+  }
+
+  async function confirmDelete() {
+    const sector = pendingDelete;
+    if (!sector) return;
 
     setBusyId(sector.id);
     setError(null);
     const result = await deletePartnerSectorAction(sector.id);
+    setPendingDelete(null);
     if (result?.error) {
       setError(result.error);
+      toast.error("Secteur non supprimé", result.error);
       setBusyId(null);
       return;
     }
+    toast.success("Secteur supprimé", `« ${sector.name} » n'existe plus.`);
     setSectors((prev) => prev.filter((s) => s.id !== sector.id));
     setBusyId(null);
     onChanged();
@@ -315,6 +330,21 @@ export default function SectorsManager({
           </button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        onClose={() => busyId === null && setPendingDelete(null)}
+        onConfirm={confirmDelete}
+        title="Supprimer ce secteur ?"
+        message={
+          pendingDelete
+            ? `« ${pendingDelete.name} » sera supprimé définitivement. Aucun partenaire n'y est rattaché, donc aucune fiche n'est touchée.`
+            : ""
+        }
+        confirmLabel="Supprimer le secteur"
+        variant="danger"
+        loading={busyId !== null}
+      />
     </div>
   );
 }

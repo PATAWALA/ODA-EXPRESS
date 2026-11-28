@@ -14,6 +14,7 @@ import {
   updateProjectStatusAction,
 } from "@/app/admin/actions";
 import DeleteButton from "./DeleteButton";
+import { useToast } from "./toast/ToastProvider";
 
 interface Project {
   id: string;
@@ -47,6 +48,21 @@ function statusLabel(status: string): string {
   return "Traité";
 }
 
+const STATUS_HELP = {
+  new: {
+    current: "Demande reçue : personne n'a encore recontacté ce client.",
+    done: "Marqué comme « À traiter » : la demande reste en haut de votre liste.",
+  },
+  contacted: {
+    current: "Vous êtes en discussion avec ce client sur ce projet.",
+    done: "Marqué comme « En cours » : le projet est suivi.",
+  },
+  closed: {
+    current: "Projet traité : plus rien à faire pour le moment.",
+    done: "Marqué comme « Traité » : la demande sort de votre liste de choses à faire.",
+  },
+} as const;
+
 function formatDate(dateString: string): string {
   return new Date(dateString).toLocaleDateString("fr-FR", {
     day: "numeric",
@@ -56,6 +72,7 @@ function formatDate(dateString: string): string {
 }
 
 export default function ProjectsTable({ projects }: { projects: Project[] }) {
+  const toast = useToast();
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Project | null>(null);
 
@@ -355,14 +372,31 @@ export default function ProjectsTable({ projects }: { projects: Project[] }) {
                 <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-500">
                   Statut
                 </p>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-zinc-500">
+                  {STATUS_HELP[selected.status as keyof typeof STATUS_HELP]
+                    ?.current ??
+                    "Choisissez où en est ce projet pour garder une liste claire."}
+                </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {(["new", "contacted", "closed"] as const).map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={async () => {
-                        await updateProjectStatusAction(selected.id, s);
-                        setSelected({ ...selected, status: s });
+                        if (selected.status === s) return;
+                        try {
+                          await updateProjectStatusAction(selected.id, s);
+                          setSelected({ ...selected, status: s });
+                          toast.success(
+                            `Statut : ${statusLabel(s)}`,
+                            STATUS_HELP[s].done,
+                          );
+                        } catch {
+                          toast.error(
+                            "Statut non modifié",
+                            "Le changement n'a pas été enregistré. Réessayez dans un instant.",
+                          );
+                        }
                       }}
                       className={
                         "rounded-2xl border px-4 py-2 text-[11.5px] font-bold uppercase tracking-[0.08em] transition " +
