@@ -38,6 +38,14 @@ export default async function AdminLayout({
 
   return (
     <PwaProvider>
+      {/* Capte l'offre d'installation du navigateur dès le chargement : Chrome ne
+          l'envoie qu'une fois, souvent avant que l'interface soit prête. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__odaInstall=e;window.dispatchEvent(new Event('oda-install-ready'))});",
+        }}
+      />
       <ToastProvider>
         <AdminShell user={user ? { email: user.email ?? "" } : null}>
           {children}

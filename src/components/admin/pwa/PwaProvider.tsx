@@ -89,9 +89,18 @@ export default function PwaProvider({
       setInstalled(true);
       setDeferred(null);
     }
+    // L'offre a pu arriver avant l'affichage : le script de la page l'a gardée.
+    const early = (window as unknown as { __odaInstall?: Event }).__odaInstall;
+    if (early) onBeforeInstall(early);
+    function onReady() {
+      const ev = (window as unknown as { __odaInstall?: Event }).__odaInstall;
+      if (ev) setDeferred(ev as BeforeInstallPromptEvent);
+    }
+    window.addEventListener("oda-install-ready", onReady);
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
+      window.removeEventListener("oda-install-ready", onReady);
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
     };
