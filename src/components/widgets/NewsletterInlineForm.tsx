@@ -35,7 +35,7 @@ export default function NewsletterInlineForm() {
           strokeWidth={2}
         />
         <div>
-          <p className="text-[15.5px] font-bold text-emerald-900">
+          <p className="text-[15.5px] lg:text-[17.5px] font-bold text-emerald-900">
             Vous êtes bien inscrit.
           </p>
           <p className="mt-1 text-[13px] leading-relaxed text-emerald-800">
@@ -58,7 +58,7 @@ export default function NewsletterInlineForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="votre@email.com"
-          className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[15.5px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+          className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[15.5px] lg:text-[17.5px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
         />
       </label>
 

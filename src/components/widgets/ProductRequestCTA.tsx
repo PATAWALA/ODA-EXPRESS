@@ -64,7 +64,7 @@ export default function ProductRequestCTA() {
                 qui n&apos;est pas dans la liste ?
               </span>
             </h2>
-            <p className="mt-5 text-[15.5px] leading-[1.75] text-zinc-600">
+            <p className="mt-5 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
               Nous sourçons tout type de produit depuis la Chine. Envoyez-nous
               votre demande, nous trouvons le fournisseur, négocions et
               livrons à votre entrepôt.
@@ -95,10 +95,10 @@ export default function ProductRequestCTA() {
                     </span>
                   </div>
 
-                  <h3 className="relative mt-5 text-[17px] font-bold tracking-tight text-navy-900">
+                  <h3 className="relative mt-5 text-[17px] lg:text-[19px] font-bold tracking-tight text-navy-900">
                     {step.title}
                   </h3>
-                  <p className="relative mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
+                  <p className="relative mt-2.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                     {step.description}
                   </p>
 

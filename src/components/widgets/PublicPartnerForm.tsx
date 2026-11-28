@@ -186,10 +186,10 @@ export default function PublicPartnerForm({
             />
           </span>
           <div className="flex-1">
-            <p className="text-[17px] font-bold text-emerald-900">
+            <p className="text-[17px] lg:text-[19px] font-bold text-emerald-900">
               Bien reçu, merci !
             </p>
-            <p className="mt-1.5 text-[15.5px] leading-relaxed text-emerald-800">
+            <p className="mt-1.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-emerald-800">
               « {createdName} » a été enregistré dans notre réseau. Nous vous
               recontacterons si besoin.
             </p>
@@ -300,7 +300,7 @@ export default function PublicPartnerForm({
           <select
             value={selectedSector}
             onChange={(e) => setSelectedSector(e.target.value)}
-            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[15.5px] text-navy-900 outline-none transition focus:border-navy-700"
+            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[15.5px] lg:text-[17.5px] text-navy-900 outline-none transition focus:border-navy-700"
           >
             <option value="">— Aucune catégorie —</option>
             {filteredSectors.map((s) => (

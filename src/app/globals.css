@@ -51,7 +51,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [class*="animate-[toast-in"] {
+  [class*="animate-[toast-in"],
+  [class*="animate-[oda-"] {
     animation: none !important;
   }
 }

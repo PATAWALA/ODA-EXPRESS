@@ -11,17 +11,17 @@ import { SERVICES } from "@/content/services";
 export default function ServicesSection() {
   return (
     <section className="bg-white py-20 sm:py-28">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto grid w-full max-w-[1320px] gap-12 px-5 sm:px-8 lg:px-12 lg:grid-cols-12 lg:gap-16">
         {/* Titre fixe à gauche sur ordinateur */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
               Nos services
             </p>
-            <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[42px]">
+            <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[42px] lg:text-[54px]">
               Cinq services pour sécuriser chaque étape.
             </h2>
-            <p className="mt-4 text-[17.5px] leading-[1.65] text-zinc-600">
+            <p className="mt-4 text-[17.5px] lg:text-[19.5px] leading-[1.65] text-zinc-600">
               De la recherche du fournisseur jusqu&apos;au paiement
               international, nous couvrons toutes vos opérations en Chine.
             </p>
@@ -41,7 +41,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Liste des services */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-7">
           <div className="divide-y divide-zinc-200 border-y border-zinc-200">
             {SERVICES.map((service, index) => (
               <details
@@ -51,7 +51,7 @@ export default function ServicesSection() {
                 className="group"
               >
                 <summary className="flex cursor-pointer list-none items-center gap-4 py-6 [&::-webkit-details-marker]:hidden sm:gap-6">
-                  <span className="hidden w-8 shrink-0 text-[15.5px] font-bold tracking-[0.15em] text-zinc-400 sm:block">
+                  <span className="hidden w-8 shrink-0 text-[15.5px] lg:text-[17.5px] font-bold tracking-[0.15em] text-zinc-400 sm:block">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700 transition group-open:bg-navy-900 group-open:text-white">
@@ -61,7 +61,7 @@ export default function ServicesSection() {
                     <span className="block text-[18px] font-bold tracking-tight text-navy-900 sm:text-[20px]">
                       {service.title}
                     </span>
-                    <span className="mt-1 block text-[15.5px] leading-snug text-zinc-500">
+                    <span className="mt-1 block text-[15.5px] lg:text-[17.5px] leading-snug text-zinc-500">
                       {service.short}
                     </span>
                   </span>
@@ -73,7 +73,7 @@ export default function ServicesSection() {
 
                 <div className="grid gap-8 pb-9 sm:pl-[88px] xl:grid-cols-[1fr_260px]">
                   <div>
-                    <p className="text-[17px] leading-[1.7] text-zinc-600">
+                    <p className="text-[17px] lg:text-[19px] leading-[1.7] text-zinc-600">
                       {service.intro}
                     </p>
                     <ul className="mt-5 space-y-2.5">
@@ -83,7 +83,7 @@ export default function ServicesSection() {
                             className="mt-1 h-4 w-4 shrink-0 text-express-600"
                             strokeWidth={2.5}
                           />
-                          <span className="text-[17px] leading-relaxed text-navy-900">
+                          <span className="text-[17px] lg:text-[19px] leading-relaxed text-navy-900">
                             {feature}
                           </span>
                         </li>

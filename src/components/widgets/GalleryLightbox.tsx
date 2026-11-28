@@ -109,7 +109,7 @@ export default function GalleryLightbox({
           <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
             {current.category}
           </p>
-          <p className="mt-2 text-[17px] font-bold text-white">
+          <p className="mt-2 text-[17px] lg:text-[19px] font-bold text-white">
             {current.title}
           </p>
         </div>

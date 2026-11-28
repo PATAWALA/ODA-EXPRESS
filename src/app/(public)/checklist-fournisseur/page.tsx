@@ -53,7 +53,7 @@ export default function ChecklistPage() {
       <h1 className="mt-4 font-display text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-navy-900 sm:text-[46px]">
         Vérifier un fournisseur chinois avant de payer
       </h1>
-      <p className="mt-5 text-[17.5px] leading-[1.65] text-zinc-600">
+      <p className="mt-5 text-[17.5px] lg:text-[19.5px] leading-[1.65] text-zinc-600">
         12 vérifications simples qui évitent la plupart des arnaques et des
         mauvaises surprises. Cochez-les une par une avant d&apos;envoyer le
         moindre acompte.
@@ -62,7 +62,7 @@ export default function ChecklistPage() {
       <div className="mt-12 space-y-10">
         {GROUPS.map((g) => (
           <section key={g.title}>
-            <h2 className="text-[19px] font-bold tracking-tight text-navy-900">
+            <h2 className="text-[19px] lg:text-[21.5px] font-bold tracking-tight text-navy-900">
               {g.title}
             </h2>
             <ul className="mt-4 space-y-3">
@@ -75,7 +75,7 @@ export default function ChecklistPage() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-navy-700"
                     strokeWidth={1.6}
                   />
-                  <span className="text-[15.5px] leading-[1.6] text-zinc-700">
+                  <span className="text-[15.5px] lg:text-[17.5px] leading-[1.6] text-zinc-700">
                     {item}
                   </span>
                 </li>
@@ -89,7 +89,7 @@ export default function ChecklistPage() {
         <h2 className="font-display text-[26px] font-medium leading-tight text-white">
           Pas le temps de tout vérifier vous-même ?
         </h2>
-        <p className="mt-3 text-[15.5px] leading-relaxed text-navy-200">
+        <p className="mt-3 text-[15.5px] lg:text-[17.5px] leading-relaxed text-navy-200">
           Notre équipe en Chine visite l&apos;usine, contrôle la marchandise et
           vous envoie photos et vidéos avant tout paiement.
         </p>

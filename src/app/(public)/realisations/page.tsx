@@ -58,7 +58,7 @@ export default function RealisationsPage() {
                 <span className="text-express-600">accompagnés.</span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
                 Camions, engins de chantier, machines industrielles, conteneurs
                 — découvrez un aperçu des marchandises que nos clients nous
                 confient régulièrement.
@@ -117,7 +117,7 @@ export default function RealisationsPage() {
                       {item.title}
                     </h3>
                     {item.description && (
-                      <p className="mt-3 text-[15.5px] leading-[1.75] text-zinc-600">
+                      <p className="mt-3 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                         {item.description}
                       </p>
                     )}
@@ -164,7 +164,7 @@ export default function RealisationsPage() {
           </div>
 
           {loading ? (
-            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15.5px] text-zinc-500">
+            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15.5px] lg:text-[17.5px] text-zinc-500">
               Chargement...
             </p>
           ) : (
@@ -188,7 +188,7 @@ export default function RealisationsPage() {
                       <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
                         {item.category}
                       </p>
-                      <p className="mt-1.5 text-[15.5px] font-bold text-white">
+                      <p className="mt-1.5 text-[15.5px] lg:text-[17.5px] font-bold text-white">
                         {item.title}
                       </p>
                     </div>
@@ -204,7 +204,7 @@ export default function RealisationsPage() {
           )}
 
           {!loading && filtered.length === 0 && (
-            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15.5px] text-zinc-500">
+            <p className="mt-12 rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[15.5px] lg:text-[17.5px] text-zinc-500">
               Aucune réalisation dans cette catégorie pour l&apos;instant.
             </p>
           )}

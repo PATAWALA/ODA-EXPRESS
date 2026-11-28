@@ -214,10 +214,10 @@ export default function ContactForm() {
             />
           </span>
           <div>
-            <p className="text-[17px] font-bold text-emerald-900">
+            <p className="text-[17px] lg:text-[19px] font-bold text-emerald-900">
               Demande envoyée.
             </p>
-            <p className="mt-1.5 text-[15.5px] leading-relaxed text-emerald-800">
+            <p className="mt-1.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-emerald-800">
               Votre projet a bien été transmis à notre équipe.
               {successImages.length > 0 &&
                 ` ${successImages.length} photo${

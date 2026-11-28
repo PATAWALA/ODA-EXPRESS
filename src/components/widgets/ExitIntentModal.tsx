@@ -150,7 +150,7 @@ export default function ExitIntentModal() {
               >
                 Votre checklist est prête.
               </h2>
-              <p className="mt-3 text-[17px] leading-relaxed text-zinc-600">
+              <p className="mt-3 text-[17px] lg:text-[19px] leading-relaxed text-zinc-600">
                 Merci ! Ouvrez-la maintenant et gardez-la sous la main avant
                 votre prochain paiement.
               </p>
@@ -177,7 +177,7 @@ export default function ExitIntentModal() {
               >
                 Évitez les arnaques : la checklist pour vérifier un fournisseur
               </h2>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-zinc-600">
+              <p className="mt-3 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                 12 vérifications à faire avant de payer en Chine. Gratuit, en
                 lecture immédiate.
               </p>
@@ -192,7 +192,7 @@ export default function ExitIntentModal() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="votre@email.com"
-                  className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-[17px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+                  className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-[17px] lg:text-[19px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
                 />
               </label>
 

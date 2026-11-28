@@ -129,7 +129,7 @@ export default function MobileMenu({ open, onClose }: Props) {
                     <div className="min-w-0 flex-1">
                       <p
                         className={cn(
-                          "text-[18px] font-bold leading-tight tracking-tight transition",
+                          "text-[18px] lg:text-[20px] font-bold leading-tight tracking-tight transition",
                           active
                             ? "text-navy-900"
                             : "text-navy-900 group-hover:text-express-600",
@@ -137,7 +137,7 @@ export default function MobileMenu({ open, onClose }: Props) {
                       >
                         {link.label}
                       </p>
-                      <p className="mt-1 text-[15.5px] leading-snug text-zinc-500">
+                      <p className="mt-1 text-[15.5px] lg:text-[17.5px] leading-snug text-zinc-500">
                         {link.subtitle}
                       </p>
                     </div>

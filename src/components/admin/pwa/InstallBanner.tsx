@@ -42,8 +42,8 @@ export default function InstallBanner() {
       setVisible(false);
     } else if (outcome === "unavailable") {
       toast.info(
-        "Déjà installée sur cet appareil ?",
-        "Ouvrez « Oda Source Admin » depuis votre bureau, le menu Démarrer ou votre écran d'accueil.",
+        "Installation depuis le navigateur",
+        "Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou ouvrez le menu ⋮ puis « Installer Oda Source Admin ».",
       );
     }
   }

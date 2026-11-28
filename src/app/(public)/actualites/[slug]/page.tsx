@@ -145,7 +145,7 @@ export default async function ArticlePage({
                 {article.title}
               </h1>
 
-              <p className="mt-5 max-w-2xl text-[17px] leading-[1.75] text-zinc-600">
+              <p className="mt-5 max-w-2xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
                 {article.excerpt}
               </p>
 
@@ -182,7 +182,7 @@ export default async function ArticlePage({
                 </h2>
                 <ul className="mt-4 space-y-2">
                   {article.keyPoints.map((point, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[17px] text-zinc-700">
+                    <li key={i} className="flex items-start gap-2 text-[17px] lg:text-[19px] text-zinc-700">
                       <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-express-500" />
                       {point}
                     </li>
@@ -217,10 +217,10 @@ export default async function ArticlePage({
                       <p className="text-[13px] font-bold uppercase tracking-wider text-express-600">
                         {rel.category}
                       </p>
-                      <h3 className="mt-2 text-[17px] font-bold leading-snug text-navy-900 group-hover:text-express-600">
+                      <h3 className="mt-2 text-[17px] lg:text-[19px] font-bold leading-snug text-navy-900 group-hover:text-express-600">
                         {rel.title}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-[15.5px] text-zinc-500">
+                      <p className="mt-2 line-clamp-2 text-[15.5px] lg:text-[17.5px] text-zinc-500">
                         {rel.excerpt}
                       </p>
                     </Link>

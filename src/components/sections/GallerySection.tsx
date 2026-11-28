@@ -46,7 +46,7 @@ export default function GallerySection() {
                   <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
                     {item.category}
                   </p>
-                  <p className="mt-1.5 text-[15.5px] font-bold text-white">
+                  <p className="mt-1.5 text-[15.5px] lg:text-[17.5px] font-bold text-white">
                     {item.title}
                   </p>
                 </div>
@@ -64,7 +64,7 @@ export default function GallerySection() {
 
         {/* CTA bas de section */}
         <div className="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <p className="text-[15.5px] text-zinc-600">
+          <p className="text-[15.5px] lg:text-[17.5px] text-zinc-600">
             Un projet similaire à nous confier ?
           </p>
 

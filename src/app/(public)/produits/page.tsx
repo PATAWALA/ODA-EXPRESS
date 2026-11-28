@@ -60,7 +60,7 @@ export default function ProduitsPage() {
                   de produits sourcés.
                 </span>
               </h1>
-              <p className="mt-7 max-w-xl text-[17px] leading-[1.7] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.7] text-zinc-600">
                 Voici les principaux types de produits que nous sourçons et
                 expédions régulièrement pour nos clients.{" "}
                 <strong className="font-semibold text-navy-900">
@@ -97,7 +97,7 @@ export default function ProduitsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Rechercher un produit ou une catégorie..."
-                className="w-full rounded-2xl border border-zinc-200 bg-white py-3.5 pl-12 pr-4 text-[17px] text-navy-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
+                className="w-full rounded-2xl border border-zinc-200 bg-white py-3.5 pl-12 pr-4 text-[17px] lg:text-[19px] text-navy-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-navy-700 focus:ring-4 focus:ring-navy-100"
               />
             </div>
 
@@ -123,15 +123,15 @@ export default function ProduitsPage() {
           {/* Grille */}
           <div className="mt-14">
             {loading ? (
-              <p className="rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[17px] text-zinc-500 shadow-sm">
+              <p className="rounded-2xl border border-zinc-200 bg-white p-10 text-center text-[17px] lg:text-[19px] text-zinc-500 shadow-sm">
                 Chargement...
               </p>
             ) : filtered.length === 0 ? (
               <div className="rounded-2xl border border-navy-100 bg-gradient-to-br from-white via-navy-50/40 to-express-50/40 p-10 text-center shadow-sm">
-                <p className="text-[17px] font-semibold text-navy-900">
+                <p className="text-[17px] lg:text-[19px] font-semibold text-navy-900">
                   Aucun produit ne correspond à votre recherche.
                 </p>
-                <p className="mt-2 text-[15.5px] text-zinc-500">
+                <p className="mt-2 text-[15.5px] lg:text-[17.5px] text-zinc-500">
                   Vous ne trouvez pas votre produit ? Envoyez-nous le lien,
                   nous le sourçons pour vous.
                 </p>
@@ -171,12 +171,12 @@ export default function ProduitsPage() {
                           {product.brand}
                         </p>
                       )}
-                      <h3 className="mt-1 text-[17px] font-bold tracking-tight text-navy-900">
+                      <h3 className="mt-1 text-[17px] lg:text-[19px] font-bold tracking-tight text-navy-900">
                         {product.title}
                       </h3>
 
                       {product.description && (
-                        <p className="mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
+                        <p className="mt-2.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                           {product.description}
                         </p>
                       )}
@@ -184,7 +184,7 @@ export default function ProduitsPage() {
                       {product.items.length > 0 && (
                         <ul className="mt-5 space-y-2 border-t border-zinc-200/80 pt-5">
                           {product.items.slice(0, 3).map((item) => (
-                            <li key={item} className="flex gap-2.5 text-[15.5px] leading-relaxed text-zinc-600">
+                            <li key={item} className="flex gap-2.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                               <span className="mt-2 h-1 w-1 shrink-0 bg-gradient-to-br from-express-500 to-express-700" />
                               {item}
                             </li>

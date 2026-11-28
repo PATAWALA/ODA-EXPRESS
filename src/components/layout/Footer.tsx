@@ -35,7 +35,7 @@ export default function Footer() {
               className="h-auto w-[200px]"
             />
 
-            <p className="mt-6 max-w-xs text-[15.5px] leading-relaxed text-navy-200">
+            <p className="mt-6 max-w-xs text-[15.5px] lg:text-[17.5px] leading-relaxed text-navy-200">
               Votre partenaire stratégique pour vos opérations en Chine.{" "}
               <strong className="font-semibold text-white">
                 Sourcing, contrôle qualité, shipping
@@ -60,7 +60,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[15.5px] text-navy-200 transition hover:text-white"
+                    className="text-[15.5px] lg:text-[17.5px] text-navy-200 transition hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -79,7 +79,7 @@ export default function Footer() {
                 <li key={service}>
                   <Link
                     href="/services"
-                    className="text-[15.5px] text-navy-200 transition hover:text-white"
+                    className="text-[15.5px] lg:text-[17.5px] text-navy-200 transition hover:text-white"
                   >
                     {service}
                   </Link>
@@ -100,7 +100,7 @@ export default function Footer() {
                   href="https://wa.me/8619515660197"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 text-[15.5px] text-navy-200 transition hover:text-white"
+                  className="group flex items-start gap-3 text-[15.5px] lg:text-[17.5px] text-navy-200 transition hover:text-white"
                 >
                   <PhoneCall
                     className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
@@ -120,7 +120,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:odaxpress10@gmail.com"
-                  className="flex items-start gap-3 text-[15.5px] text-navy-200 transition hover:text-white"
+                  className="flex items-start gap-3 text-[15.5px] lg:text-[17.5px] text-navy-200 transition hover:text-white"
                 >
                   <Mail
                     className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
@@ -130,7 +130,7 @@ export default function Footer() {
                 </a>
               </li>
 
-              <li className="flex items-start gap-3 text-[15.5px] text-navy-200">
+              <li className="flex items-start gap-3 text-[15.5px] lg:text-[17.5px] text-navy-200">
                 <MapPin
                   className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
                   strokeWidth={1.75}
@@ -138,7 +138,7 @@ export default function Footer() {
                 <span>Chine 🇨🇳</span>
               </li>
 
-              <li className="flex items-start gap-3 text-[15.5px] text-navy-200">
+              <li className="flex items-start gap-3 text-[15.5px] lg:text-[17.5px] text-navy-200">
                 <Clock
                   className="mt-0.5 h-4.5 w-4.5 shrink-0 text-express-400"
                   strokeWidth={1.75}

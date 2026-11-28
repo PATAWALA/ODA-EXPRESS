@@ -24,7 +24,7 @@ export default function CustomProjectCTA() {
                 </span>
               </h2>
 
-              <p className="mt-6 max-w-xl text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-6 max-w-xl text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 Camions, engins, machines, conteneurs, textile en gros... Si
                 votre projet ne figure pas dans nos réalisations, décrivez-le
                 nous. Nous étudions chaque demande et construisons une solution

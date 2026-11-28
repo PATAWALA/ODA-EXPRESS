@@ -39,7 +39,7 @@ export default function NewsletterSection() {
           <h2 className="mt-6 text-[24px] font-bold tracking-tight text-navy-900 sm:text-[28px]">
             Restez informé des opportunités d&apos;import
           </h2>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-zinc-600">
+          <p className="mt-3 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
             Recevez nos guides, nouveautés produits et conseils logistiques
             Chine — Afrique, une fois par mois.
           </p>
@@ -50,7 +50,7 @@ export default function NewsletterSection() {
                 className="h-5 w-5 text-emerald-700"
                 strokeWidth={2}
               />
-              <p className="text-[15.5px] font-semibold text-emerald-800">
+              <p className="text-[15.5px] lg:text-[17.5px] font-semibold text-emerald-800">
                 Merci, vous êtes bien inscrit.
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function NewsletterSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="votre@email.com"
-                className="flex-1 rounded-2xl border border-zinc-200 bg-white px-5 py-3.5 text-[15.5px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700"
+                className="flex-1 rounded-2xl border border-zinc-200 bg-white px-5 py-3.5 text-[15.5px] lg:text-[17.5px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-700"
                 required
               />
               <button

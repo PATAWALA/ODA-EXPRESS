@@ -25,7 +25,7 @@ export default function AboutSection() {
             </div>
 
             <div className="absolute -bottom-5 -right-5 hidden rounded-2xl border border-zinc-200 bg-white px-5 py-4 shadow-xl lg:block">
-              <p className="text-[20px] font-bold leading-none text-navy-900">
+              <p className="text-[20px] lg:text-[22.5px] font-bold leading-none text-navy-900">
                 +500
               </p>
               <p className="mt-1.5 text-[13px] uppercase tracking-[0.15em] text-zinc-500">
@@ -50,14 +50,14 @@ export default function AboutSection() {
               </span>
             </h2>
 
-            <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
+            <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
               ODA SOURCES IMPORT & EXPORT CO., LIMITED est une société
               spécialisée dans le sourcing, l&apos;import-export et
               l&apos;accompagnement des opérations commerciales
               internationales, avec une présence permanente en Chine 🇨🇳.
             </p>
 
-            <p className="mt-4 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
+            <p className="mt-4 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
               Nous accompagnons les commerçants, distributeurs, industriels
               et investisseurs africains dans leurs approvisionnements en
               Chine, avec transparence, rigueur et maîtrise des risques.
@@ -66,7 +66,7 @@ export default function AboutSection() {
             <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-zinc-200 pt-8">
               {STATS.map((stat) => (
                 <div key={stat.label}>
-                  <dt className="text-[22px] font-bold tracking-tight text-navy-900">
+                  <dt className="text-[22px] lg:text-[24.5px] font-bold tracking-tight text-navy-900">
                     {stat.value}
                   </dt>
                   <dd className="mt-1 text-[13px] leading-snug text-zinc-500">

@@ -30,15 +30,15 @@ const STEPS = [
 export default function ProcessSection() {
   return (
     <section className="bg-zinc-50 py-20 sm:py-28">
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-express-600">
             Notre méthode
           </p>
-          <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[42px]">
+          <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[42px] lg:text-[54px]">
             Quatre étapes, un seul interlocuteur.
           </h2>
-          <p className="mt-4 text-[17.5px] leading-[1.65] text-zinc-600">
+          <p className="mt-4 text-[17.5px] lg:text-[19.5px] leading-[1.65] text-zinc-600">
             Vous savez toujours où en est votre commande, et vous gardez la
             main sur chaque décision.
           </p>
@@ -60,10 +60,10 @@ export default function ProcessSection() {
                 <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-zinc-400">
                   Étape {i + 1}
                 </p>
-                <h3 className="mt-1 text-[19px] font-bold tracking-tight text-navy-900">
+                <h3 className="mt-1 text-[19px] lg:text-[21.5px] font-bold tracking-tight text-navy-900">
                   {step.title}
                 </h3>
-                <p className="mt-2 max-w-xl text-[17px] leading-[1.65] text-zinc-600">
+                <p className="mt-2 max-w-xl text-[17px] lg:text-[19px] leading-[1.65] text-zinc-600">
                   {step.description}
                 </p>
               </div>

@@ -37,7 +37,7 @@ export default function ServicesPage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-[17px] leading-[1.7] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.7] text-zinc-600">
                 Du sourcing fournisseur jusqu&apos;au paiement international,
                 nous couvrons <strong className="font-semibold text-navy-900">l&apos;ensemble de vos opérations en Chine</strong>.
                 Un seul interlocuteur, une seule chaîne,{" "}
@@ -66,7 +66,7 @@ export default function ServicesPage() {
                 <a
                   key={service.slug}
                   href={`#${service.slug}`}
-                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-[15.5px] font-semibold text-zinc-600 shadow-sm transition-all duration-300 hover:border-navy-300 hover:bg-navy-50/60 hover:text-navy-900 hover:shadow-md"
+                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-[15.5px] lg:text-[17.5px] font-semibold text-zinc-600 shadow-sm transition-all duration-300 hover:border-navy-300 hover:bg-navy-50/60 hover:text-navy-900 hover:shadow-md"
                 >
                   <span className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
                     {String(index + 1).padStart(2, "0")}
@@ -106,7 +106,7 @@ export default function ServicesPage() {
                       </h2>
                     </div>
 
-                    <p className="mt-6 max-w-3xl text-[17px] font-medium leading-[1.65] text-navy-900">
+                    <p className="mt-6 max-w-3xl text-[17px] lg:text-[19px] font-medium leading-[1.65] text-navy-900">
                       {service.intro}
                     </p>
                   </div>
@@ -118,7 +118,7 @@ export default function ServicesPage() {
                   <div className={isEven ? "" : "lg:order-2"}>
                     <div className="space-y-6">
                       {service.paragraphs.map((paragraph, i) => (
-                        <p key={i} className="text-[17px] leading-[1.8] text-zinc-600">
+                        <p key={i} className="text-[17px] lg:text-[19px] leading-[1.8] text-zinc-600">
                           {paragraph}
                         </p>
                       ))}
@@ -131,7 +131,7 @@ export default function ServicesPage() {
                           <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-express-500/15 to-express-600/10">
                             <Check className="h-3 w-3 text-express-600" strokeWidth={3} />
                           </span>
-                          <span className="text-[17px] leading-relaxed text-navy-900">
+                          <span className="text-[17px] lg:text-[19px] leading-relaxed text-navy-900">
                             {feature}
                           </span>
                         </li>
@@ -169,10 +169,10 @@ export default function ServicesPage() {
                           </span>
                         </div>
 
-                        <h3 className="relative mt-5 text-[17px] font-bold tracking-tight text-navy-900">
+                        <h3 className="relative mt-5 text-[17px] lg:text-[19px] font-bold tracking-tight text-navy-900">
                           {step.title}
                         </h3>
-                        <p className="relative mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
+                        <p className="relative mt-2.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                           {step.description}
                         </p>
                       </div>
@@ -191,10 +191,10 @@ export default function ServicesPage() {
                       <div key={benefit.title} className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:border-express-200 hover:shadow-[0_8px_28px_-12px_rgba(191,8,8,0.15)]">
                         <div aria-hidden className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-express-500 to-express-700" />
                         <div className="pl-4">
-                          <h3 className="text-[17px] font-bold tracking-tight text-navy-900">
+                          <h3 className="text-[17px] lg:text-[19px] font-bold tracking-tight text-navy-900">
                             {benefit.title}
                           </h3>
-                          <p className="mt-2.5 text-[15.5px] leading-relaxed text-zinc-600">
+                          <p className="mt-2.5 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                             {benefit.description}
                           </p>
                         </div>
@@ -205,7 +205,7 @@ export default function ServicesPage() {
 
                 {/* CTA */}
                 <div className="mt-16 flex flex-col items-start gap-4 border-t border-zinc-200/70 pt-12 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-[17px] text-zinc-600">
+                  <p className="text-[17px] lg:text-[19px] text-zinc-600">
                     Un projet lié à ce service ?
                   </p>
 
@@ -237,7 +237,7 @@ export default function ServicesPage() {
               votre chaîne d&apos;import.
             </h2>
 
-            <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-navy-200">
+            <p className="mx-auto mt-6 max-w-xl text-[17px] lg:text-[19px] leading-relaxed text-navy-200">
               Décrivez-nous votre produit, votre volume ou votre projet. Nous
               vous répondons sous 24 heures ouvrées avec une solution claire.
             </p>

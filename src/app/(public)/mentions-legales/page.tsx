@@ -18,16 +18,16 @@ export default function MentionsLegalesPage() {
           <h1 className="mt-5 text-[32px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[40px]">
             Mentions légales
           </h1>
-          <p className="mt-4 text-[15.5px] text-zinc-500">
+          <p className="mt-4 text-[15.5px] lg:text-[17.5px] text-zinc-500">
             Dernière mise à jour : janvier 2026
           </p>
 
           <div className="mt-12 space-y-10">
             <div>
-              <h2 className="text-[18px] font-bold tracking-tight text-navy-900">
+              <h2 className="text-[18px] lg:text-[20px] font-bold tracking-tight text-navy-900">
                 1. Éditeur du site
               </h2>
-              <div className="mt-4 space-y-2 text-[15.5px] leading-[1.75] text-zinc-600">
+              <div className="mt-4 space-y-2 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 <p>
                   <strong className="font-semibold text-navy-900">
                     Raison sociale :
@@ -63,10 +63,10 @@ export default function MentionsLegalesPage() {
             </div>
 
             <div>
-              <h2 className="text-[18px] font-bold tracking-tight text-navy-900">
+              <h2 className="text-[18px] lg:text-[20px] font-bold tracking-tight text-navy-900">
                 2. Hébergement
               </h2>
-              <div className="mt-4 space-y-2 text-[15.5px] leading-[1.75] text-zinc-600">
+              <div className="mt-4 space-y-2 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 <p>
                   <strong className="font-semibold text-navy-900">
                     Hébergeur :
@@ -89,10 +89,10 @@ export default function MentionsLegalesPage() {
             </div>
 
             <div>
-              <h2 className="text-[18px] font-bold tracking-tight text-navy-900">
+              <h2 className="text-[18px] lg:text-[20px] font-bold tracking-tight text-navy-900">
                 3. Propriété intellectuelle
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-4 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 L&apos;ensemble des contenus présents sur ce site (textes,
                 images, logos, marques, structure, code) est la propriété
                 exclusive de ODA SOURCES IMPORT & EXPORT CO., LIMITED ou de ses
@@ -103,10 +103,10 @@ export default function MentionsLegalesPage() {
             </div>
 
             <div>
-              <h2 className="text-[18px] font-bold tracking-tight text-navy-900">
+              <h2 className="text-[18px] lg:text-[20px] font-bold tracking-tight text-navy-900">
                 4. Responsabilité
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-4 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 ODA SOURCES IMPORT & EXPORT CO., LIMITED s&apos;efforce
                 d&apos;assurer l&apos;exactitude des informations diffusées sur
                 ce site. Toutefois, elle ne peut garantir l&apos;exhaustivité ni
@@ -117,10 +117,10 @@ export default function MentionsLegalesPage() {
             </div>
 
             <div>
-              <h2 className="text-[18px] font-bold tracking-tight text-navy-900">
+              <h2 className="text-[18px] lg:text-[20px] font-bold tracking-tight text-navy-900">
                 5. Liens externes
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-4 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 Ce site peut contenir des liens vers des sites tiers. ODA
                 SOURCES IMPORT & EXPORT CO., LIMITED n&apos;exerce aucun
                 contrôle sur ces sites et décline toute responsabilité quant à
@@ -129,10 +129,10 @@ export default function MentionsLegalesPage() {
             </div>
 
             <div>
-              <h2 className="text-[18px] font-bold tracking-tight text-navy-900">
+              <h2 className="text-[18px] lg:text-[20px] font-bold tracking-tight text-navy-900">
                 6. Droit applicable
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.75] text-zinc-600">
+              <p className="mt-4 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                 Les présentes mentions légales sont régies par le droit en
                 vigueur en Chine 🇨🇳. Tout litige relatif à l&apos;utilisation
                 du site relève de la compétence exclusive des tribunaux

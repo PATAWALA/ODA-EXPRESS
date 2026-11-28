@@ -17,7 +17,7 @@ export default function FinalCTA() {
             projet d&apos;import depuis la Chine.
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-navy-200">
+          <p className="mx-auto mt-6 max-w-xl text-[17px] lg:text-[19px] leading-relaxed text-navy-200">
             Décrivez-nous votre produit, votre volume ou votre besoin. Nous vous
             répondons sous 24 h avec une solution claire et un devis précis.
           </p>
@@ -47,7 +47,7 @@ export default function FinalCTA() {
             </ButtonLink>
           </div>
 
-          <p className="mt-8 inline-flex items-center gap-2 text-[15.5px] text-navy-300">
+          <p className="mt-8 inline-flex items-center gap-2 text-[15.5px] lg:text-[17.5px] text-navy-300">
             <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
             odaxpress10@gmail.com
           </p>

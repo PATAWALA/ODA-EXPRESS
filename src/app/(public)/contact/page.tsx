@@ -24,7 +24,7 @@ export default function ContactPage() {
               Parlez-nous de votre projet
             </h1>
 
-            <p className="mt-5 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
+            <p className="mt-5 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
               Remplissez le formulaire ci-dessous. Plus vous êtes précis sur le
               produit, la quantité et la destination, plus notre réponse sera
               rapide et adaptée.

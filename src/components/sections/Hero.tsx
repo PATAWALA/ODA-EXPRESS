@@ -11,7 +11,7 @@ const STATS = [
 export default function Hero() {
   return (
     <section className="relative bg-white">
-      <div className="mx-auto w-full max-w-[1200px] px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:pb-20 lg:pt-20">
+      <div className="mx-auto w-full max-w-[1320px] px-5 pb-14 pt-10 sm:px-8 lg:px-12 sm:pt-14 lg:pb-24 lg:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* ---------- Texte ---------- */}
           <div className="lg:col-span-7">
@@ -19,12 +19,12 @@ export default function Hero() {
               Sourcing · Contrôle qualité · Shipping
             </p>
 
-            <h1 className="mt-5 animate-[oda-fade-up_.6s_.08s_ease-out_both] font-display text-[38px] font-medium leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[52px] lg:text-[60px]">
+            <h1 className="mt-5 animate-[oda-fade-up_.6s_.08s_ease-out_both] font-display text-[38px] font-medium leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[56px] lg:text-[74px]">
               Importez de Chine en toute sécurité,{" "}
               <span className="text-express-600">de l&apos;usine à votre porte.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl animate-[oda-fade-up_.6s_.16s_ease-out_both] text-[17.5px] leading-[1.65] text-zinc-600">
+            <p className="mt-6 max-w-xl lg:max-w-2xl animate-[oda-fade-up_.6s_.16s_ease-out_both] text-[17.5px] lg:text-[19.5px] leading-[1.65] text-zinc-600">
               Nous trouvons et vérifions vos fournisseurs, négocions pour vous,
               contrôlons la qualité sur place et organisons l&apos;expédition
               jusqu&apos;en Afrique. Vous payez en confiance.
@@ -61,10 +61,10 @@ export default function Hero() {
                 <MapPin className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <span>
-                <span className="block text-[15.5px] font-bold text-navy-900">
+                <span className="block text-[15.5px] lg:text-[17.5px] font-bold text-navy-900">
                   Présents en Chine
                 </span>
-                <span className="block text-[13px] text-zinc-500">
+                <span className="block text-[14.5px] text-zinc-500">
                   Visites d&apos;usines avant tout paiement
                 </span>
               </span>
@@ -76,10 +76,10 @@ export default function Hero() {
         <dl className="mt-16 grid grid-cols-1 divide-y divide-zinc-200 border-y border-zinc-200 sm:mt-20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {STATS.map((s) => (
             <div key={s.label} className="px-0 py-5 sm:px-8 sm:py-6 sm:first:pl-0">
-              <dt className="font-display text-[28px] font-medium tracking-tight text-navy-900 sm:text-[32px]">
+              <dt className="font-display text-[28px] font-medium tracking-tight text-navy-900 sm:text-[34px] lg:text-[44px]">
                 {s.value}
               </dt>
-              <dd className="mt-1 text-[15.5px] text-zinc-500">{s.label}</dd>
+              <dd className="mt-1 text-[15.5px] lg:text-[17.5px] text-zinc-500">{s.label}</dd>
             </div>
           ))}
         </dl>

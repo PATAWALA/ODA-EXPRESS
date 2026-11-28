@@ -36,7 +36,7 @@ export default async function ActualitesPage() {
               <h1 className="mt-6 text-[32px] font-bold tracking-tight text-navy-900">
                 Aucun article pour l&apos;instant
               </h1>
-              <p className="mt-4 text-[15.5px] text-zinc-600">
+              <p className="mt-4 text-[15.5px] lg:text-[17.5px] text-zinc-600">
                 Les articles seront publiés très prochainement. Inscrivez-vous
                 pour être prévenu.
               </p>
@@ -82,7 +82,7 @@ export default async function ActualitesPage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-[17px] leading-[1.75] text-zinc-600">
+              <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.75] text-zinc-600">
                 Guides pratiques, actualités logistiques et retours
                 d&apos;expérience terrain. Tout ce qu&apos;il faut savoir pour
                 importer en toute confiance.
@@ -150,7 +150,7 @@ export default async function ActualitesPage() {
                   {featured.title}
                 </h2>
 
-                <p className="mt-4 text-[15.5px] leading-[1.75] text-zinc-600">
+                <p className="mt-4 text-[15.5px] lg:text-[17.5px] leading-[1.75] text-zinc-600">
                   {featured.excerpt}
                 </p>
               </div>
@@ -214,11 +214,11 @@ export default async function ActualitesPage() {
                       <span>{article.readTime}</span>
                     </div>
 
-                    <h3 className="mt-3 text-[17px] font-bold leading-tight tracking-tight text-navy-900 transition group-hover:text-express-600">
+                    <h3 className="mt-3 text-[17px] lg:text-[19px] font-bold leading-tight tracking-tight text-navy-900 transition group-hover:text-express-600">
                       {article.title}
                     </h3>
 
-                    <p className="mt-3 flex-1 text-[15.5px] leading-relaxed text-zinc-600">
+                    <p className="mt-3 flex-1 text-[15.5px] lg:text-[17.5px] leading-relaxed text-zinc-600">
                       {article.excerpt}
                     </p>
 

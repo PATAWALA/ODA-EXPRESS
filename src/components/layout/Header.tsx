@@ -30,7 +30,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-md">
         {/* Hauteur : 64px mobile, 88px desktop */}
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 lg:h-[88px] lg:px-12">
+        <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:h-[88px] lg:px-12">
           {/* ========== MOBILE : hamburger + CTA ========== */}
           <button
             type="button"
@@ -50,7 +50,7 @@ export default function Header() {
               className={cn(
                 "group relative flex h-11 w-11 items-center justify-center rounded-2xl border transition",
                 isActive("/newsletter")
-                  ? "border-navy-900 bg-gradient-to-br from-navy-700 to-navy-900 text-white shadow-md"
+                  ? "border-navy-900 bg-navy-900 text-white shadow-md"
                   : "border-zinc-200 bg-white text-navy-900 hover:border-navy-300 hover:bg-navy-50",
               )}
             >
@@ -61,7 +61,7 @@ export default function Header() {
             {/* CTA principal mobile */}
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-2xl bg-express-600 hover:bg-express-700 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md"
             >
               Se faire accompagner
             </Link>
@@ -80,7 +80,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative text-[17px] font-semibold tracking-tight transition",
+                    "relative text-[17px] lg:text-[19px] font-semibold tracking-tight transition",
                     active
                       ? "text-navy-900"
                       : "text-zinc-600 hover:text-navy-900",
@@ -105,7 +105,7 @@ export default function Header() {
               className={cn(
                 "group relative flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-300",
                 isActive("/newsletter")
-                  ? "border-navy-900 bg-gradient-to-br from-navy-700 to-navy-900 text-white shadow-md"
+                  ? "border-navy-900 bg-navy-900 text-white shadow-md"
                   : "border-zinc-200 bg-white text-navy-900 hover:border-navy-300 hover:bg-gradient-to-br hover:from-navy-50 hover:to-white hover:shadow-sm",
               )}
             >
@@ -124,7 +124,7 @@ export default function Header() {
             {/* CTA principal */}
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)]"
+              className="group inline-flex items-center gap-2.5 rounded-2xl bg-express-600 hover:bg-express-700 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)]"
             >
               Se faire accompagner
               <ArrowRight
