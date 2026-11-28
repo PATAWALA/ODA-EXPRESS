@@ -32,7 +32,7 @@ export default function ServicesPage() {
                 <br />
                 pour sécuriser
                 <br />
-                <span className="bg-gradient-to-r from-navy-900 via-navy-700 to-express-600 bg-clip-text text-transparent">
+                <span className="text-express-600">
                   chaque étape de votre import.
                 </span>
               </h1>

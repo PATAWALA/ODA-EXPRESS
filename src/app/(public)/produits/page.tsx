@@ -56,7 +56,7 @@ export default function ProduitsPage() {
               <h1 className="mt-6 text-[38px] leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[48px] lg:text-[56px]">
                 Nos familles
                 <br />
-                <span className="bg-gradient-to-r from-navy-900 via-navy-700 to-express-600 bg-clip-text text-transparent">
+                <span className="text-express-600">
                   de produits sourcés.
                 </span>
               </h1>

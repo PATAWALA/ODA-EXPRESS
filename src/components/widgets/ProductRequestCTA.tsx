@@ -60,7 +60,7 @@ export default function ProductRequestCTA() {
             <h2 className="mt-6 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[34px]">
               Vous cherchez un produit
               <br />
-              <span className="bg-gradient-to-r from-navy-900 via-navy-700 to-express-600 bg-clip-text text-transparent">
+              <span className="text-express-600">
                 qui n&apos;est pas dans la liste ?
               </span>
             </h2>

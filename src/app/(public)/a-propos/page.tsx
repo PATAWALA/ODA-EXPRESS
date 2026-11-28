@@ -82,7 +82,7 @@ export default function AProposPage() {
                 <br />
                 sur le terrain,
                 <br />
-                <span className="bg-gradient-to-r from-navy-900 via-navy-700 to-express-600 bg-clip-text text-transparent">
+                <span className="text-express-600">
                   au cœur de la Chine.
                 </span>
               </h1>

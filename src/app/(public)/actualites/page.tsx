@@ -77,7 +77,7 @@ export default async function ActualitesPage() {
               <h1 className="mt-6 text-[36px] leading-[1.1] tracking-[-0.02em] text-navy-900 sm:text-[44px] lg:text-[50px]">
                 Conseils pour vos
                 <br />
-                <span className="bg-gradient-to-r from-navy-900 via-navy-700 to-express-600 bg-clip-text text-transparent">
+                <span className="text-express-600">
                   imports Chine — Afrique.
                 </span>
               </h1>
