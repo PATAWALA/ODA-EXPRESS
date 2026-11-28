@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Lock, Mail, ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { loginAction } from "@/app/admin/actions";
 import { usePwa } from "./pwa/PwaProvider";
-import InstallCard from "./pwa/InstallCard";
+import InstallBanner from "./pwa/InstallBanner";
 
 export default function LoginForm({
   redirectTo,
@@ -148,7 +148,7 @@ export default function LoginForm({
           </p>
         </div>
 
-        <InstallCard />
+        <InstallBanner />
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 type InstallOutcome = "accepted" | "dismissed" | "unavailable";
@@ -38,6 +39,23 @@ export function usePwa() {
 
 const SW_URL = "/pwa/admin-sw.js";
 
+// Valeurs fixes pour la durée de la session : pas d'abonnement nécessaire.
+const subscribeNoop = () => () => {};
+
+function readStandalone() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+function readIos() {
+  return (
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
+}
+
 export default function PwaProvider({
   children,
 }: {
@@ -46,22 +64,15 @@ export default function PwaProvider({
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(
     null,
   );
-  const [isStandalone, setIsStandalone] = useState(false);
-  const [isIos, setIsIos] = useState(false);
+  const isStandalone = useSyncExternalStore(
+    subscribeNoop,
+    readStandalone,
+    () => false,
+  );
+  const isIos = useSyncExternalStore(subscribeNoop, readIos, () => false);
   const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setIsStandalone(standalone);
-
-    const ua = navigator.userAgent;
-    setIsIos(
-      /iphone|ipad|ipod/i.test(ua) ||
-        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
-    );
-
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
         .register(SW_URL, { scope: "/admin" })

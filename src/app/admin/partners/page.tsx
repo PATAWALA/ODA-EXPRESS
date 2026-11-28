@@ -29,7 +29,7 @@ export default async function AdminPartnersPage() {
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
           Réseau
         </p>
-        <h1 className="mt-2 text-[24px] font-bold tracking-tight text-navy-900">
+        <h1 className="mt-2 text-[28px] font-bold leading-tight tracking-tight text-navy-900">
           Partenaires & Secteurs
         </h1>
         <p className="mt-2 max-w-2xl text-[13px] text-zinc-600">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useToast } from "@/components/admin/toast/ToastProvider";
 import { useState } from "react";
 import {
   Calendar,
@@ -41,9 +42,12 @@ export default function VeilleProgrammer({
     success: string | null;
   }>({ loading: false, error: null, success: null });
 
+  const toast = useToast();
   async function handleSubmit(formData: FormData) {
     setState({ loading: true, error: null, success: null });
     const result = await createVeilleAction(formData);
+    if (result?.error) toast.error("Veille non programmée", result.error);
+    else toast.success("Veille programmée", result?.success ?? "Elle partira automatiquement à la date choisie.");
 
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });

@@ -1,5 +1,6 @@
 "use client";
 
+import { useToast } from "@/components/admin/toast/ToastProvider";
 import { useState } from "react";
 import {
   Plus,
@@ -120,6 +121,7 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
     setStep(2);
   }
 
+  const toast = useToast();
   async function handleConfirm(e: React.FormEvent) {
     e.preventDefault();
 
@@ -140,6 +142,8 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
     formData.append("password", form.password);
 
     const result = await createUserAction(formData);
+    if (result?.error) toast.error("Utilisateur non créé", result.error);
+    else toast.success("Utilisateur créé", result?.success ?? "Il peut maintenant se connecter à l'espace de gestion.");
 
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });
@@ -402,10 +406,12 @@ function UserRow({ user }: { user: UserItem }) {
 
   const initial = (user.name || user.email).charAt(0).toUpperCase();
 
+  const toast = useToast();
   async function handleDelete() {
     setLoading(true);
     try {
       await deleteUserAction(user.id);
+      toast.success("Utilisateur supprimé", "Il n'a plus accès à l'espace de gestion.");
     } finally {
       setLoading(false);
       setOpenConfirm(false);

@@ -22,12 +22,16 @@ export default async function AdminProductsPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
             Catalogue
           </p>
-          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[32px]">
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-navy-900">
             Produits
           </h1>
           <p className="mt-2 text-[13.5px] text-zinc-500">
             {total} produit{total > 1 ? "s" : ""} · {published} publié
             {published > 1 ? "s" : ""}
+          </p>
+          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-zinc-500">
+            Les produits publiés apparaissent dans le catalogue du site. Cliquez
+            sur un produit pour changer sa photo, son texte ou sa visibilité.
           </p>
         </div>
 

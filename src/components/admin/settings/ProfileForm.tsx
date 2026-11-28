@@ -1,5 +1,6 @@
 "use client";
 
+import { useToast } from "@/components/admin/toast/ToastProvider";
 import { useState } from "react";
 import { Check, Save, AlertCircle } from "lucide-react";
 import PasswordInput from "@/components/admin/PasswordInput";
@@ -33,9 +34,12 @@ function NameSection({ currentName }: { currentName: string }) {
     success: string | null;
   }>({ loading: false, error: null, success: null });
 
+  const toast = useToast();
   async function handleSubmit(formData: FormData) {
     setState({ loading: true, error: null, success: null });
     const result = await updateProfileNameAction(formData);
+    if (result?.error) toast.error("Action non réalisée", result.error);
+    else toast.success("Enregistré", result?.success ?? "Vos modifications sont prises en compte.");
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });
     } else {
@@ -86,9 +90,12 @@ function EmailSection({ currentEmail }: { currentEmail: string }) {
     success: string | null;
   }>({ loading: false, error: null, success: null });
 
+  const toast = useToast();
   async function handleSubmit(formData: FormData) {
     setState({ loading: true, error: null, success: null });
     const result = await updateProfileEmailAction(formData);
+    if (result?.error) toast.error("Action non réalisée", result.error);
+    else toast.success("Enregistré", result?.success ?? "Vos modifications sont prises en compte.");
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });
     } else {
@@ -157,6 +164,7 @@ function PasswordSection() {
     setStep(2);
   }
 
+  const toast = useToast();
   async function handleConfirm(e: React.FormEvent) {
     e.preventDefault();
 
@@ -176,6 +184,8 @@ function PasswordSection() {
     formData.append("confirm", confirm);
 
     const result = await updateProfilePasswordAction(formData);
+    if (result?.error) toast.error("Action non réalisée", result.error);
+    else toast.success("Enregistré", result?.success ?? "Vos modifications sont prises en compte.");
 
     if (result?.error) {
       setState({ loading: false, error: result.error, success: null });

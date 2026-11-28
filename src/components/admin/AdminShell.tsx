@@ -20,9 +20,12 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
+  Download,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logoutAction } from "@/app/admin/actions";
+import { usePwa } from "./pwa/PwaProvider";
+import { useToast } from "./toast/ToastProvider";
 
 interface NavItem {
   label: string;
@@ -139,6 +142,8 @@ function getBreadcrumb(pathname: string): BreadcrumbItem[] {
 
 function UserMenu({ email }: { email: string }) {
   const [open, setOpen] = useState(false);
+  const { isStandalone, canInstall, isIos, install } = usePwa();
+  const toast = useToast();
   const ref = useRef<HTMLDivElement>(null);
   const initial = email.charAt(0).toUpperCase();
 
@@ -204,6 +209,33 @@ function UserMenu({ email }: { email: string }) {
               />
               Paramètres
             </Link>
+
+            {!isStandalone && (canInstall || isIos) && (
+              <button
+                type="button"
+                onClick={async () => {
+                  setOpen(false);
+                  if (isIos) {
+                    toast.info(
+                      "Installer sur iPhone / iPad",
+                      "Touchez Partager dans Safari, puis « Sur l'écran d'accueil ».",
+                    );
+                    return;
+                  }
+                  const outcome = await install();
+                  if (outcome === "accepted") {
+                    toast.success(
+                      "Application installée",
+                      "Retrouvez Oda Source Admin sur votre bureau ou votre écran d'accueil.",
+                    );
+                  }
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl bg-express-50 px-3 py-2.5 text-left text-[12.5px] font-semibold text-express-700 transition hover:bg-express-100"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                Installer l&apos;application
+              </button>
+            )}
 
             <Link
               href="/"

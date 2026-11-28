@@ -31,13 +31,18 @@ export default async function AdminArticlesPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
             Contenu
           </p>
-          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[32px]">
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-navy-900">
             Actualités
           </h1>
           <p className="mt-2 text-[13.5px] text-zinc-500">
             {total} article{total > 1 ? "s" : ""} · {published} publié
             {published > 1 ? "s" : ""} · {drafts} brouillon
             {drafts > 1 ? "s" : ""}
+          </p>
+          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-zinc-500">
+            Un article « publié » est visible sur le site. Un « brouillon »
+            reste privé jusqu&apos;à ce que vous le publiez. Cliquez sur un
+            article pour le modifier.
           </p>
         </div>
 

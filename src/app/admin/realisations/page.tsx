@@ -24,12 +24,16 @@ export default async function AdminRealisationsPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-express-600">
             Galerie
           </p>
-          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-navy-900 sm:text-[32px]">
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight text-navy-900">
             Réalisations
           </h1>
           <p className="mt-2 text-[13.5px] text-zinc-500">
             {total} réalisation{total > 1 ? "s" : ""} · {featured} en vedette ·{" "}
             {published} publiée{published > 1 ? "s" : ""}
+          </p>
+          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-zinc-500">
+            Montrez vos projets réussis à vos futurs clients. Une réalisation
+            « en vedette » est mise en avant sur la page d&apos;accueil du site.
           </p>
         </div>
 

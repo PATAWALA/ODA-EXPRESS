@@ -8,6 +8,7 @@ import {
   Users,
   FolderKanban,
   Mail,
+  Handshake,
   Plus,
   ExternalLink,
   Circle,
@@ -209,6 +210,62 @@ export default async function AdminDashboard() {
           />
         </Link>
       )}
+
+      {/* ============ QUE SOUHAITEZ-VOUS FAIRE ? ============ */}
+      <section aria-labelledby="quick-title" className="mb-8">
+        <h2
+          id="quick-title"
+          className="mb-3 text-[13px] font-bold text-navy-900"
+        >
+          Que souhaitez-vous faire ?
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              href: "/admin/partners",
+              icon: Handshake,
+              title: "Ajouter un partenaire",
+              text: "Créez une fiche : contact, WhatsApp, fichiers.",
+            },
+            {
+              href: "/admin/projects",
+              icon: FolderKanban,
+              title: "Répondre aux clients",
+              text: "Voyez les demandes reçues et leur avancement.",
+            },
+            {
+              href: "/admin/articles/nouveau",
+              icon: Newspaper,
+              title: "Publier une actualité",
+              text: "Rédigez un article visible sur le site.",
+            },
+            {
+              href: "/admin/newsletter",
+              icon: Mail,
+              title: "Envoyer la newsletter",
+              text: "Programmez vos emails à vos contacts.",
+            },
+          ].map((a) => (
+            <Link
+              key={a.href}
+              href={a.href}
+              className="group flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-4 transition hover:border-navy-900"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700 transition group-hover:bg-navy-900 group-hover:text-white">
+                <a.icon className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[13px] font-bold text-navy-900">
+                  {a.title}
+                </span>
+                <span className="mt-0.5 block text-[12px] leading-snug text-zinc-500">
+                  {a.text}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* ============ MODULES PRINCIPAUX ============ */}
       <div className="grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-4">
