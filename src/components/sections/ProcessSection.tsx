@@ -36,62 +36,56 @@ const STEPS = [
 
 export default function ProcessSection() {
   return (
-    <section className="bg-navy-900 py-20 text-white sm:py-28">
+    <section className="bg-zinc-50 py-20 sm:py-28">
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
               Notre méthode
             </p>
-            <h2 className="mt-4 font-display text-[34px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[46px] lg:text-[56px]">
+            <h2 className="mt-4 font-display text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[44px] lg:text-[54px]">
               Quatre étapes, un seul interlocuteur.
             </h2>
           </div>
-          <p className="max-w-md text-[17.5px] leading-[1.65] text-navy-200 lg:text-[19.5px]">
+          <p className="max-w-md text-[17.5px] leading-[1.65] text-zinc-600 lg:text-[19.5px]">
             Vous savez toujours où en est votre commande, et vous gardez la main
             sur chaque décision.
           </p>
         </div>
 
-        {/* Étapes : 4 colonnes sur ordinateur, pile verticale sur mobile */}
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-0">
+        {/* 4 cartes : une colonne sur mobile, quatre sur ordinateur */}
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <li
               key={step.title}
-              className="group relative lg:border-t lg:border-white/15 lg:pr-8 lg:pt-10"
+              className="group flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 transition hover:border-navy-900"
             >
-              {/* Repère sur la ligne (ordinateur) */}
-              <span
-                aria-hidden
-                className="absolute -top-[5px] left-0 hidden h-[9px] w-[9px] rounded-full bg-express-500 lg:block"
-              />
-
-              <div className="flex items-center gap-4 lg:block">
-                <span className="font-display text-[56px] font-medium leading-none text-white/20 transition group-hover:text-express-400 lg:text-[84px]">
+              <div className="flex items-start justify-between">
+                <span className="font-display text-[56px] font-medium leading-none text-navy-100 transition group-hover:text-express-600 lg:text-[68px]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-white lg:mt-6">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy-700 transition group-hover:bg-navy-900 group-hover:text-white">
                   <step.icon className="h-6 w-6" strokeWidth={1.5} />
                 </span>
               </div>
 
-              <h3 className="mt-5 text-[22px] font-bold tracking-tight lg:text-[24px]">
+              <h3 className="mt-8 text-[22px] font-bold tracking-tight text-navy-900 lg:text-[24px]">
                 {step.title}
               </h3>
-              <p className="mt-3 text-[17px] leading-[1.65] text-navy-200">
+              <p className="mt-3 text-[17px] leading-[1.65] text-zinc-600">
                 {step.description}
               </p>
             </li>
           ))}
         </ol>
 
-        <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[19px] font-medium">
+        <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <p className="text-[19px] font-medium text-navy-900">
             Prêt à lancer votre premier projet ?
           </p>
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-500"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
           >
             Démarrer mon projet
             <ArrowRight
