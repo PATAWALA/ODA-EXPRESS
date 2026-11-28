@@ -2,35 +2,16 @@
   "id": "/admin/login",
   "name": "Oda Source Admin",
   "short_name": "Oda Admin",
-  "description": "Votre espace de gestion ODA Sources, toujours à portée de clic : fiches partenaires, demandes clients, projets, contenus du site et newsletter. Installez-le sur votre bureau ou votre téléphone, à côté de vos autres logiciels.",
+  "description": "Espace de gestion ODA Sources : partenaires, projets, clients, contenus et newsletter.",
   "lang": "fr",
-  "dir": "ltr",
   "start_url": "/admin/login",
-  "scope": "/admin",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#FFFFFF",
   "theme_color": "#01215B",
-  "categories": ["business", "productivity"],
   "icons": [
-    { "src": "/icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "screenshots": [
-    { "src": "/pwa/screenshots/admin-wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Connexion à l'espace de gestion Oda Source Admin" },
-    { "src": "/pwa/screenshots/admin-narrow.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "Oda Source Admin sur téléphone" }
-  ],
-  "shortcuts": [
-    { "name": "Nouveau partenaire", "short_name": "Partenaires", "url": "/admin/partners", "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Projets clients", "short_name": "Projets", "url": "/admin/projects", "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Emails collectés", "short_name": "Emails", "url": "/admin/leads", "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }] }
   ]
 }
