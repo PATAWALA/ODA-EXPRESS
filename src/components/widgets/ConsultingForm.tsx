@@ -4,11 +4,13 @@ import { useState } from "react";
 import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { saveProject } from "@/lib/projects";
 
-const STAGES = [
-  "J'ai une idée, je veux savoir si c'est faisable",
-  "Je sais ce que je veux, je cherche un fournisseur",
-  "J'ai déjà un fournisseur, je veux le sécuriser",
-  "J'ai déjà importé, je veux faire mieux",
+const TOPICS = [
+  "Trouver un produit ou un fournisseur",
+  "Vérifier un fournisseur",
+  "Prix, coûts et délais",
+  "Transport et douane",
+  "Payer un fournisseur en sécurité",
+  "Autre chose / je ne sais pas",
 ];
 
 const WHATSAPP = "https://wa.me/8619515660197?text=Bonjour%20ODA%20SOURCES%2C%20je%20souhaite%20vous%20parler%20de%20mon%20projet.";
@@ -22,7 +24,7 @@ export default function ConsultingForm() {
     name: "",
     phone: "",
     email: "",
-    stage: "",
+    topic: "",
     message: "",
   });
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
@@ -37,8 +39,8 @@ export default function ConsultingForm() {
     setError(null);
     setState("loading");
 
-    const message = form.stage
-      ? `[${form.stage}]\n\n${form.message.trim()}`
+    const message = form.topic
+      ? `Sujet : ${form.topic}\n\n${form.message.trim()}`
       : form.message.trim();
 
     const result = await saveProject({
@@ -62,11 +64,10 @@ export default function ConsultingForm() {
       <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-center sm:p-10">
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" strokeWidth={1.5} />
         <h2 className="mt-5 font-display text-[28px] font-medium text-navy-900">
-          Bien reçu, merci {form.name.split(" ")[0]}.
+          Merci {form.name.split(" ")[0]}.
         </h2>
         <p className="mt-3 text-[17px] leading-[1.6] text-zinc-600">
-          Nous revenons vers vous sous 24 h. Pour aller plus vite, écrivez-nous
-          directement.
+          Nous vous répondons sous 24 h. Vous ne devez rien. Pour aller plus vite, écrivez-nous directement.
         </p>
         <a
           href={WHATSAPP}
@@ -108,20 +109,20 @@ export default function ConsultingForm() {
       </div>
 
       <div>
-        <label htmlFor="c-stage" className={LABEL}>Où en êtes-vous ?</label>
-        <select id="c-stage" value={form.stage}
-          onChange={(e) => update("stage", e.target.value)} className={FIELD}>
+        <label htmlFor="c-topic" className={LABEL}>Sur quoi voulez-vous un avis ?</label>
+        <select id="c-topic" value={form.topic}
+          onChange={(e) => update("topic", e.target.value)} className={FIELD}>
           <option value="">Choisir…</option>
-          {STAGES.map((s) => (
+          {TOPICS.map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
       </div>
 
       <div>
-        <label htmlFor="c-message" className={LABEL}>Votre projet en quelques lignes</label>
+        <label htmlFor="c-message" className={LABEL}>Votre question</label>
         <textarea id="c-message" required rows={4}
-          placeholder="Produit, quantité, budget, pays de livraison…"
+          placeholder="Posez-la comme vous voulez."
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
           className={`${FIELD} resize-none`} />
@@ -134,11 +135,11 @@ export default function ConsultingForm() {
         disabled={state === "loading"}
         className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[15px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700 disabled:opacity-60"
       >
-        {state === "loading" ? "Envoi…" : "Réserver mon échange gratuit"}
+        {state === "loading" ? "Envoi…" : "Consulter gratuitement"}
         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
       </button>
       <p className="text-center text-[14px] text-zinc-500">
-        Gratuit · Sans engagement · Réponse sous 24 h
+        Gratuit · Aucun engagement · Réponse sous 24 h
       </p>
     </form>
   );

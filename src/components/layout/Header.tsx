@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Consulting", href: "/consulting" },
   { label: "Produits", href: "/produits" },
   { label: "Réalisations", href: "/realisations" },
   { label: "À propos", href: "/a-propos" },

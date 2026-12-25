@@ -104,18 +104,18 @@ export const SERVICES: Service[] = [
   {
     slug: "consulting",
     icon: Compass,
-    title: "Consulting & Accompagnement",
-    short: "Expliquez votre projet, nous vous disons comment l'importer.",
+    title: "Consulting gratuit",
+    short: "Un avis gratuit avant de vous lancer, sans engagement.",
     intro:
-      "Un échange gratuit et sans engagement pour savoir si votre projet est faisable, à quel prix et par où commencer.",
+      "Posez vos questions à notre équipe en Chine. Aucun engagement, aucune obligation de suite.",
     features: [
-      "Analyse de faisabilité de votre projet",
-      "Budget, délais et risques expliqués simplement",
-      "Plan d'action clair pour démarrer",
-      "Réponse sous 24 h, sans engagement",
+      "Avis sur la faisabilité et les risques",
+      "Prix, délais et démarches expliqués simplement",
+      "Gratuit, sans engagement",
+      "Réponse sous 24 h",
     ],
     image: "/team/fondateur-voiture-blanche.jpeg",
     href: "/consulting",
-    cta: "Réserver un échange gratuit",
+    cta: "Consulter gratuitement",
   },
 ];

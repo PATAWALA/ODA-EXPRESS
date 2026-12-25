@@ -4,6 +4,7 @@ import { Mail, MapPin, PhoneCall, Clock } from "lucide-react";
 const NAV = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Consulting", href: "/consulting" },
   { label: "Produits", href: "/produits" },
   { label: "Réalisations", href: "/realisations" },
   { label: "À propos", href: "/a-propos" },
@@ -16,7 +17,7 @@ const SERVICES = [
   "Shipping & Logistique",
   "Assistance Visa & Hôtel",
   "Paiement Fournisseur",
-  "Consulting & Accompagnement",
+  "Consulting gratuit",
 ];
 
 const LINK =

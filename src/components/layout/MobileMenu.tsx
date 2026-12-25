@@ -15,6 +15,7 @@ interface NavLink {
 const LINKS: NavLink[] = [
   { href: "/", label: "Accueil", subtitle: "Page d'accueil" },
   { href: "/services", label: "Services", subtitle: "Nos 6 pôles d'expertise" },
+  { href: "/consulting", label: "Consulting", subtitle: "Gratuit, sans engagement" },
   { href: "/produits", label: "Produits", subtitle: "Catalogue produits" },
   { href: "/realisations", label: "Réalisations", subtitle: "Galerie de projets" },
   { href: "/newsletter", label: "Veille Import", subtitle: "Inscrivez-vous gratuitement" },
