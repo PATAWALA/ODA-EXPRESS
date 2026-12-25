@@ -37,6 +37,7 @@ function serviceLabel(service: string | null): string {
     shipping: "Shipping & Logistique",
     "visa-hotel": "Assistance Visa & Hôtel",
     "paiement-fournisseur": "Paiement Fournisseur",
+    consulting: "Consulting",
     autre: "Autre",
   };
   return labels[service] ?? service;

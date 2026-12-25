@@ -3,6 +3,7 @@ import {
   ShieldCheck,
   Ship,
   Plane,
+  Compass,
   CreditCard,
   type LucideIcon,
 } from "lucide-react";
@@ -15,6 +16,8 @@ export interface Service {
   intro: string;
   features: string[];
   image: string;
+  href?: string;
+  cta?: string;
 }
 
 export const SERVICES: Service[] = [
@@ -97,5 +100,22 @@ export const SERVICES: Service[] = [
     ],
     image:
       "/paiement2.jpg",
+  },
+  {
+    slug: "consulting",
+    icon: Compass,
+    title: "Consulting & Accompagnement",
+    short: "Expliquez votre projet, nous vous disons comment l'importer.",
+    intro:
+      "Un échange gratuit et sans engagement pour savoir si votre projet est faisable, à quel prix et par où commencer.",
+    features: [
+      "Analyse de faisabilité de votre projet",
+      "Budget, délais et risques expliqués simplement",
+      "Plan d'action clair pour démarrer",
+      "Réponse sous 24 h, sans engagement",
+    ],
+    image: "/team/fondateur-voiture-blanche.jpeg",
+    href: "/consulting",
+    cta: "Réserver un échange gratuit",
   },
 ];

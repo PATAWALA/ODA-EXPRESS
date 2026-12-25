@@ -19,7 +19,7 @@ export default function ServicesSection() {
               Nos services
             </p>
             <h2 className="mt-4 font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[42px] lg:text-[54px]">
-              Cinq services pour sécuriser chaque étape.
+              Six services pour sécuriser chaque étape.
             </h2>
             <p className="mt-4 text-[17.5px] lg:text-[19.5px] leading-[1.65] text-zinc-600">
               De la recherche du fournisseur jusqu&apos;au paiement
@@ -90,10 +90,10 @@ export default function ServicesSection() {
                       ))}
                     </ul>
                     <Link
-                      href={`/services#${service.slug}`}
+                      href={service.href ?? `/services#${service.slug}`}
                       className="group/link mt-6 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-express-600 transition hover:gap-3"
                     >
-                      En savoir plus
+                      {service.cta ?? "En savoir plus"}
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </Link>
                   </div>

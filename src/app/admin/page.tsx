@@ -86,6 +86,7 @@ export default async function AdminDashboard() {
       shipping: "Shipping",
       "visa-hotel": "Visa & Hôtel",
       "paiement-fournisseur": "Paiement",
+      consulting: "Consulting",
       autre: "Autre",
     };
     return labels[service] ?? service;

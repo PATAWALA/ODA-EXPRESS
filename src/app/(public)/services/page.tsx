@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import FinalCTA from "@/components/sections/FinalCTA";
 import { SERVICES } from "@/content/services";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Nos services",
   description:
-    "Sourcing, contrôle qualité, shipping, visa & hôtel, paiement fournisseur : les 5 services d'ODA SOURCES pour importer de Chine.",
+    "Sourcing, contrôle qualité, shipping, visa & hôtel, paiement fournisseur : les services d'ODA SOURCES pour importer de Chine.",
   alternates: { canonical: "/services" },
 };
 
@@ -21,7 +22,7 @@ export default function ServicesPage() {
             Nos services
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-[38px] font-medium leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[52px] lg:text-[64px]">
-            Cinq services pour sécuriser chaque étape.
+            Six services pour sécuriser chaque étape.
           </h1>
         </div>
       </section>
@@ -56,6 +57,15 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+              {service.href && (
+                <Link
+                  href={service.href}
+                  className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
+                >
+                  {service.cta ?? "En savoir plus"}
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
+                </Link>
+              )}
             </div>
 
             <div

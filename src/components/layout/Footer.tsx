@@ -16,6 +16,7 @@ const SERVICES = [
   "Shipping & Logistique",
   "Assistance Visa & Hôtel",
   "Paiement Fournisseur",
+  "Consulting & Accompagnement",
 ];
 
 const LINK =

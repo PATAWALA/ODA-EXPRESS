@@ -18,6 +18,7 @@ const SERVICES = [
   { value: "shipping", label: "Shipping & Logistique" },
   { value: "visa-hotel", label: "Assistance Visa & Hôtel" },
   { value: "paiement-fournisseur", label: "Paiement Fournisseur" },
+  { value: "consulting", label: "Consulting & Accompagnement" },
   { value: "autre", label: "Autre / Je ne sais pas encore" },
 ];
 
