@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { saveProject } from "@/lib/projects";
 
@@ -13,7 +13,8 @@ const TOPICS = [
   "Autre chose / je ne sais pas",
 ];
 
-const WHATSAPP = "https://wa.me/8619515660197?text=Bonjour%20ODA%20SOURCES%2C%20je%20souhaite%20vous%20parler%20de%20mon%20projet.";
+const WHATSAPP_NUMBER = "8619515660197";
+const REDIRECT_DELAY_MS = 3500;
 
 const FIELD =
   "w-full rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-[16px] text-navy-900 outline-none transition placeholder:text-zinc-400 focus:border-navy-900";
@@ -29,6 +30,25 @@ export default function ConsultingForm() {
   });
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
+
+  const whatsappUrl = (() => {
+    const lines = [
+      "Bonjour ODA Sources,",
+      `c'est ${form.name.trim()}. Je viens de réserver un consulting gratuit sur votre site.`,
+      form.topic ? `Sujet : ${form.topic}` : "",
+      form.message.trim().slice(0, 400),
+    ].filter(Boolean);
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  })();
+
+  // Une fois la demande enregistrée, on ouvre WhatsApp pour parler à l'équipe.
+  useEffect(() => {
+    if (state !== "done") return;
+    const t = setTimeout(() => {
+      window.location.href = whatsappUrl;
+    }, REDIRECT_DELAY_MS);
+    return () => clearTimeout(t);
+  }, [state, whatsappUrl]);
 
   function update(key: keyof typeof form, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -67,16 +87,15 @@ export default function ConsultingForm() {
           Merci {form.name.split(" ")[0]}.
         </h2>
         <p className="mt-3 text-[17px] leading-[1.6] text-zinc-600">
-          Nous vous répondons sous 24 h. Vous ne devez rien. Pour aller plus vite, écrivez-nous directement.
+          Votre dossier est bien arrivé chez nous. Nous vous ouvrons WhatsApp
+          pour que vous puissiez échanger directement avec l&apos;équipe.
         </p>
         <a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={whatsappUrl}
           className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 py-4 text-[15px] font-bold text-white transition hover:brightness-95"
         >
           <MessageCircle className="h-5 w-5" strokeWidth={2} />
-          Écrire sur WhatsApp
+          Ouvrir WhatsApp maintenant
         </a>
       </div>
     );
@@ -116,7 +135,7 @@ export default function ConsultingForm() {
       </div>
 
       <div>
-        <label htmlFor="c-topic" className={LABEL}>Sur quoi voulez-vous un avis ?</label>
+        <label htmlFor="c-topic" className={LABEL}>Ce sur quoi vous voulez notre avis</label>
         <select id="c-topic" value={form.topic}
           onChange={(e) => update("topic", e.target.value)} className={FIELD}>
           <option value="">Choisir…</option>
@@ -127,9 +146,9 @@ export default function ConsultingForm() {
       </div>
 
       <div>
-        <label htmlFor="c-message" className={LABEL}>Votre question</label>
+        <label htmlFor="c-message" className={LABEL}>Parlez-nous de votre dossier</label>
         <textarea id="c-message" required rows={4}
-          placeholder="Posez-la comme vous voulez."
+          placeholder="Ce que vous voulez importer, pour qui, pour quand… dites-le comme vous le diriez à un ami."
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
           className={`${FIELD} resize-none`} />

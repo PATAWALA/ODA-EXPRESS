@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
     title: "Consulting gratuit",
     short: "Un avis gratuit avant de vous lancer, sans engagement.",
     intro:
-      "Posez vos questions à notre équipe en Chine. Aucun engagement, aucune obligation de suite.",
+      "Racontez-nous votre dossier. Notre équipe en Chine l'étudie avec vous, sans engagement ni obligation de suite.",
     features: [
       "Avis sur la faisabilité et les risques",
       "Prix, délais et démarches expliqués simplement",

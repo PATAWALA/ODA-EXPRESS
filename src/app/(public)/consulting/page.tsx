@@ -27,16 +27,16 @@ const TOPICS = [
 ];
 
 const STEPS = [
-  { title: "Vous posez votre question", text: "Deux minutes, quelques lignes." },
-  { title: "Nous vous répondons", text: "Sous 24 h, sur WhatsApp ou par email." },
-  { title: "Vous faites ce que vous voulez", text: "Aucune suite obligatoire." },
+  { title: "Vous nous racontez votre dossier", text: "Deux minutes, avec vos mots." },
+  { title: "Nous l'étudions", text: "Quelqu'un de l'équipe vous écrit sur WhatsApp, sous 24 h." },
+  { title: "Vous décidez", text: "Si ça vous convient, on avance. Sinon, vous repartez avec nos conseils." },
 ];
 
 const FAQ = [
   { q: "C'est vraiment gratuit ?", a: "Oui. Vous ne payez rien et aucun moyen de paiement n'est demandé." },
   { q: "Dois-je acheter quelque chose ensuite ?", a: "Non. Vous êtes libre de ne donner aucune suite." },
-  { q: "Dois-je déjà avoir un projet ?", a: "Non. Une simple question suffit." },
-  { q: "Comment se passe l'échange ?", a: "Par WhatsApp ou par email, comme vous préférez." },
+  { q: "Dois-je déjà avoir un projet ?", a: "Non. Une idée, un doute, un devis reçu d'un fournisseur : tout nous intéresse." },
+  { q: "Comment se passe l'échange ?", a: "Dès l'envoi du formulaire, nous vous ouvrons WhatsApp pour que vous parliez directement à l'équipe." },
 ];
 
 const BTN =
@@ -58,8 +58,9 @@ export default function ConsultingPage() {
               <span className="text-express-600">C&apos;est gratuit.</span>
             </h1>
             <p className="mt-6 max-w-lg text-[17.5px] leading-[1.65] text-zinc-600 lg:text-[19.5px]">
-              Une question sur l&apos;import depuis la Chine ? Notre équipe sur
-              place vous répond. Vous n&apos;avez rien à acheter ni à signer.
+              Racontez-nous ce que vous voulez importer, même si ce n&apos;est encore
+              qu&apos;une idée. Nous regardons votre dossier avec vous, simplement.
+              Vous ne nous devez rien.
             </p>
 
             <ul className="mt-8 space-y-3">
@@ -84,7 +85,7 @@ export default function ConsultingPage() {
       <section className="bg-zinc-50 py-16 sm:py-24">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
-            Sur quoi on peut vous répondre
+            Ce que nous regardons avec vous
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOPICS.map((t) => (
@@ -179,7 +180,7 @@ export default function ConsultingPage() {
       <section className="bg-navy-950 py-16 text-center sm:py-20">
         <div className="mx-auto w-full max-w-3xl px-5">
           <h2 className="font-display text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-white sm:text-[44px]">
-            Une question ? Posez-la, c&apos;est gratuit.
+            Racontez-nous votre dossier. C&apos;est gratuit.
           </h2>
           <a href="#reserver" className={`${BTN} mt-8`}>
             Réserver mon consulting gratuit
