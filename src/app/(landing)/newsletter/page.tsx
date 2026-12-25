@@ -37,25 +37,6 @@ const AVANTAGES = [
   },
 ];
 
-const AVATARS = [
-  {
-    src: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80",
-    alt: "Importateur",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
-    alt: "Importateur",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=100&q=80",
-    alt: "Importateur",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&q=80",
-    alt: "Importateur",
-  },
-];
-
 export default function NewsletterPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-white">
@@ -81,16 +62,7 @@ export default function NewsletterPage() {
               />
             </div>
 
-            <div className="mt-12">
-              <p className="text-[88px] font-bold leading-none tracking-tight text-white sm:text-[120px]">
-                +500
-              </p>
-              <p className="mt-3 text-[15px] font-bold uppercase tracking-[0.22em] text-express-400">
-                Importateurs inscrits
-              </p>
-            </div>
-
-            <h1 className="mx-auto mt-8 max-w-lg text-[26px] font-bold leading-[1.25] tracking-tight text-white sm:text-[32px]">
+            <h1 className="mx-auto mt-12 max-w-lg text-[26px] font-bold leading-[1.25] tracking-tight text-white sm:text-[32px]">
               Reçoivent chaque mois
               <br />
               <span className="text-express-400">notre veille import.</span>
@@ -134,25 +106,6 @@ export default function NewsletterPage() {
 
                 <NewsletterInlineForm />
 
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-zinc-100 pt-6">
-                  <div className="flex -space-x-2.5">
-                    {AVATARS.map((avatar) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={avatar.src}
-                        src={avatar.src}
-                        alt={avatar.alt}
-                        className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-[14px] text-zinc-600">
-                    <strong className="font-semibold text-navy-900">
-                      +500 importateurs
-                    </strong>{" "}
-                    sont déjà inscrits
-                  </p>
-                </div>
               </div>
             </div>
           </div>

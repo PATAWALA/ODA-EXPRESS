@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import ServicesSection from "@/components/sections/ServicesSection";
-import ProcessSection from "@/components/sections/ProcessSection";
 import ProductsSection from "@/components/sections/ProductsSection";
 import GallerySection from "@/components/sections/GallerySection";
 import AboutSection from "@/components/sections/AboutSection";
@@ -22,11 +21,6 @@ export default function HomePage() {
     "@type": "WebSite",
     name: "ODA Sources",
     url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/produits?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 
   return (
@@ -37,7 +31,6 @@ export default function HomePage() {
       />
       <Hero />
       <ServicesSection />
-      <ProcessSection />
       <ProductsSection />
       <GallerySection />
       <AboutSection />

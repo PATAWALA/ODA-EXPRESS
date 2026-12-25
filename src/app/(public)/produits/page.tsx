@@ -41,46 +41,15 @@ export default function ProduitsPage() {
 
   return (
     <>
-      {/* ============ HERO ============ */}
-      <section className="relative overflow-hidden border-b border-zinc-200 bg-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-100/70 via-navy-50/30 to-white" />
-        <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gradient-to-br from-navy-200/40 via-express-100/30 to-transparent blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-gradient-to-tr from-express-100/40 via-navy-100/30 to-transparent blur-3xl" />
-
-        <Container size="xl" className="relative">
-          <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20 lg:py-28">
-            <div>
-              <p className="inline-flex items-center rounded-2xl border border-navy-200 bg-white/80 px-4 py-2 text-[13px] font-bold uppercase tracking-[0.22em] text-express-600 shadow-sm backdrop-blur">
-                Catalogue
-              </p>
-              <h1 className="mt-6 text-[38px] leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[48px] lg:text-[56px]">
-                Nos familles
-                <br />
-                <span className="text-express-600">
-                  de produits sourcés.
-                </span>
-              </h1>
-              <p className="mt-7 max-w-xl text-[17px] lg:text-[19px] leading-[1.7] text-zinc-600">
-                Voici les principaux types de produits que nous sourçons et
-                expédions régulièrement pour nos clients.{" "}
-                <strong className="font-semibold text-navy-900">
-                  Chaque famille est personnalisable
-                </strong>{" "}
-                selon vos besoins, vos volumes et vos contraintes de qualité.
-              </p>
-            </div>
-
-            <div className="relative aspect-[5/4] overflow-hidden rounded-2xl border border-zinc-200 shadow-[0_30px_70px_-25px_rgba(1,18,52,0.35)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1400&q=85"
-                alt="Catalogue produits"
-                className="h-full w-full object-cover"
-              />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-900/30 via-transparent to-transparent" />
-            </div>
-          </div>
-        </Container>
+      <section className="bg-white pb-6 pt-14 sm:pt-20 lg:pt-24">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
+            Catalogue
+          </p>
+          <h1 className="mt-4 max-w-4xl font-display text-[38px] font-medium leading-[1.08] tracking-[-0.02em] text-navy-900 sm:text-[52px] lg:text-[64px]">
+            Tout ce que la Chine fabrique, nous vous le livrons.
+          </h1>
+        </div>
       </section>
 
       {/* ============ FILTRES + GRILLE ============ */}

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
-  Newspaper,
   Package,
   Image as ImageIcon,
   Users,
@@ -54,7 +53,6 @@ const SECTIONS: NavSection[] = [
   {
     title: "Contenu",
     items: [
-      { label: "Actualités", href: "/admin/articles", icon: Newspaper },
       { label: "Produits", href: "/admin/produits", icon: Package },
       { label: "Réalisations", href: "/admin/realisations", icon: ImageIcon },
     ],
@@ -87,7 +85,6 @@ const SECTIONS: NavSection[] = [
 // Onglets mobile (bottom nav)
 const MOBILE_NAV: NavItem[] = [
   { label: "Accueil", href: "/admin", icon: LayoutDashboard, exact: true },
-  { label: "Actus", href: "/admin/articles", icon: Newspaper },
   { label: "Projets", href: "/admin/projects", icon: FolderKanban },
   { label: "Partenaires", href: "/admin/partners", icon: Handshake },
   { label: "Emails", href: "/admin/leads", icon: Users },
@@ -99,15 +96,6 @@ type BreadcrumbItem = { label: string; href?: string };
 
 function getBreadcrumb(pathname: string): BreadcrumbItem[] {
   if (pathname === "/admin") return [{ label: "Tableau de bord" }];
-  if (pathname.startsWith("/admin/articles")) {
-    const parts: BreadcrumbItem[] = [
-      { label: "Actualités", href: "/admin/articles" },
-    ];
-    if (pathname.endsWith("/nouveau")) parts.push({ label: "Nouveau" });
-    else if (pathname.match(/\/admin\/articles\/[^/]+$/))
-      parts.push({ label: "Éditer" });
-    return parts;
-  }
   if (pathname.startsWith("/admin/produits")) {
     const parts: BreadcrumbItem[] = [
       { label: "Produits", href: "/admin/produits" },

@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Newspaper,
   Package,
   Image as ImageIcon,
   Users,
@@ -22,7 +21,6 @@ export default async function AdminDashboard() {
   const supabase = await createClient();
 
   const [
-    articles,
     products,
     realisations,
     projects,
@@ -31,7 +29,6 @@ export default async function AdminDashboard() {
     nouveauxLeads,
     recentesDemandes,
   ] = await Promise.all([
-    supabase.from("articles").select("id", { count: "exact", head: true }),
     supabase.from("products").select("id", { count: "exact", head: true }),
     supabase.from("realisations").select("id", { count: "exact", head: true }),
     supabase.from("projects").select("id", { count: "exact", head: true }),
@@ -52,7 +49,6 @@ export default async function AdminDashboard() {
   ]);
 
   const counts = {
-    articles: articles.count ?? 0,
     products: products.count ?? 0,
     realisations: realisations.count ?? 0,
     projects: projects.count ?? 0,
@@ -115,14 +111,6 @@ export default async function AdminDashboard() {
   }
 
   const modules = [
-    {
-      label: "Actualités",
-      href: "/admin/articles",
-      newHref: "/admin/articles/nouveau",
-      icon: Newspaper,
-      count: counts.articles,
-      hint: "Articles publiés",
-    },
     {
       label: "Produits",
       href: "/admin/produits",
@@ -232,12 +220,6 @@ export default async function AdminDashboard() {
               icon: FolderKanban,
               title: "Répondre aux clients",
               text: "Voyez les demandes reçues et leur avancement.",
-            },
-            {
-              href: "/admin/articles/nouveau",
-              icon: Newspaper,
-              title: "Publier une actualité",
-              text: "Rédigez un article visible sur le site.",
             },
             {
               href: "/admin/newsletter",
@@ -443,10 +425,6 @@ export default async function AdminDashboard() {
           </div>
 
           <div>
-            <QuickAction
-              label="Nouvel article"
-              href="/admin/articles/nouveau"
-            />
             <QuickAction
               label="Nouveau produit"
               href="/admin/produits/nouveau"

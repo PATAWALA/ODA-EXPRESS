@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/newsletter",
     siteName: "ODA Sources",
-    title: "Rejoignez +500 importateurs Chine — Afrique | ODA Sources",
+    title: "La veille import Chine — Afrique | ODA Sources",
     description:
       "Chaque mois : opportunités produits, prix du fret et guides pratiques. Gratuit, 1 email par mois, désinscription en 1 clic.",
     locale: "fr_FR",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rejoignez +500 importateurs Chine — Afrique | ODA Sources",
+    title: "La veille import Chine — Afrique | ODA Sources",
     description:
       "Chaque mois : opportunités produits, prix du fret et guides pratiques. Gratuit, sans spam.",
     images: ["/og/twitter-image.png"],

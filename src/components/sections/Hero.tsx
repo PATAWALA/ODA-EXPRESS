@@ -3,7 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 const STATS = [
-  { value: "+500", label: "projets accompagnés" },
+  { value: "5", label: "services, de l'usine à la livraison" },
   { value: "24 h", label: "pour recevoir votre réponse" },
   { value: "Chine · Afrique", label: "une équipe sur place" },
 ];
