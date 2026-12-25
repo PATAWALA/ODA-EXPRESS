@@ -35,7 +35,7 @@ export default function CustomProjectCTA() {
             {/* Actions */}
             <div className="flex flex-col gap-3 lg:min-w-[240px]">
               <Link
-                href="/contact"
+                href="/consulting"
                 className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-navy-900 px-6 py-4 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition hover:bg-navy-800"
               >
                 <FolderPlus className="h-4 w-4" strokeWidth={2.25} />

@@ -157,7 +157,7 @@ export default function MobileMenu({ open, onClose }: Props) {
         </nav>
 
         {/* CTA en bas */}
-        <div className="shrink-0 space-y-3 border-t border-zinc-200 bg-zinc-50/60 px-5 py-5">
+        <div className="shrink-0 border-t border-zinc-200 bg-zinc-50/60 px-5 py-5">
           <Link
             href="/consulting"
             onClick={onClose}
@@ -165,13 +165,6 @@ export default function MobileMenu({ open, onClose }: Props) {
           >
             Consulting gratuit
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
-          </Link>
-          <Link
-            href="/contact"
-            onClick={onClose}
-            className="inline-flex w-full items-center justify-center rounded-2xl border border-zinc-300 bg-white px-5 py-4 text-[14px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:border-navy-900"
-          >
-            Se faire accompagner
           </Link>
         </div>
       </aside>

@@ -26,12 +26,12 @@ export default function ServicesSection() {
               international, nous couvrons toutes vos opérations en Chine.
             </p>
             <ButtonLink
-              href="/contact"
+              href="/consulting"
               variant="primary"
               size="md"
               className="group mt-8 rounded-xl"
             >
-              Se faire accompagner
+              Consulter gratuitement
               <ArrowRight
                 className="h-4 w-4 transition group-hover:translate-x-0.5"
                 strokeWidth={2.5}

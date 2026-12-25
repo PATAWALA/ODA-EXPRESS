@@ -98,7 +98,7 @@ export default function ProductsSection() {
 
           {/* Dernière tuile : appel à l'action */}
           <Link
-            href="/contact"
+            href="/consulting"
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-express-600 p-7 text-white transition hover:bg-express-700 sm:col-span-2 lg:col-span-3"
           >
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">

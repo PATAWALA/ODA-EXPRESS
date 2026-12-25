@@ -31,8 +31,8 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex animate-[oda-fade-up_.6s_.24s_ease-out_both] flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact" variant="primary" size="lg" className="group rounded-xl">
-                Demander un devis gratuit
+              <ButtonLink href="/consulting" variant="primary" size="lg" className="group rounded-xl">
+                Consulter gratuitement
                 <ArrowRight
                   className="h-4 w-4 transition group-hover:translate-x-0.5"
                   strokeWidth={2.5}

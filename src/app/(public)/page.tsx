@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import ServicesSection from "@/components/sections/ServicesSection";
 import ProductsSection from "@/components/sections/ProductsSection";
-import ConsultingBand from "@/components/sections/ConsultingBand";
 import GallerySection from "@/components/sections/GallerySection";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.odasources.com";
@@ -30,7 +29,6 @@ export default function HomePage() {
       <Hero />
       <ServicesSection />
       <ProductsSection />
-      <ConsultingBand />
       <GallerySection />
     </>
   );

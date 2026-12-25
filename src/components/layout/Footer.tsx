@@ -7,7 +7,6 @@ const NAV = [
   { label: "Consulting", href: "/consulting" },
   { label: "Produits", href: "/produits" },
   { label: "Réalisations", href: "/realisations" },
-  { label: "Contact", href: "/contact" },
 ];
 
 const SERVICES = [

@@ -94,7 +94,7 @@ export default function ChecklistPage() {
           vous envoie photos et vidéos avant tout paiement.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact" variant="white" size="md" className="rounded-xl">
+          <ButtonLink href="/consulting" variant="white" size="md" className="rounded-xl">
             Faire vérifier mon fournisseur
           </ButtonLink>
           <ButtonLink

@@ -82,12 +82,6 @@ export default function Header() {
           {/* Actions desktop */}
           <div className="hidden items-center gap-3 lg:flex">
             <Link
-              href="/contact"
-              className="inline-flex items-center rounded-2xl border border-zinc-300 px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:border-navy-900"
-            >
-              Se faire accompagner
-            </Link>
-            <Link
               href="/consulting"
               className="group inline-flex items-center gap-2.5 rounded-2xl bg-express-600 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:bg-express-700 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)]"
             >

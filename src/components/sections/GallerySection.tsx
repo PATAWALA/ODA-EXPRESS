@@ -92,6 +92,19 @@ export default function GallerySection() {
             </button>
           ))}
         </div>
+
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[19px] font-medium text-navy-900">
+            Un projet comme celui-ci ? Consultez-nous, c&apos;est gratuit.
+          </p>
+          <Link
+            href="/consulting"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
+          >
+            Consulter gratuitement
+            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
+          </Link>
+        </div>
       </div>
 
       {openIndex !== null && (

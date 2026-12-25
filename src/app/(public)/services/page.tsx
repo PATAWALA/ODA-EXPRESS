@@ -56,15 +56,13 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              {service.href && (
-                <Link
-                  href={service.href}
-                  className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
-                >
-                  {service.cta ?? "En savoir plus"}
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
-                </Link>
-              )}
+              <Link
+                href="/consulting"
+                className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700"
+              >
+                Consulter gratuitement
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
+              </Link>
             </div>
 
             <div

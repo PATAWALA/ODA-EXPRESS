@@ -140,7 +140,7 @@ export function MonthlyDigestEmail({
 
       <p style={{ margin: "0 0 8px" }}>
         <a
-          href={`${SITE_URL}/contact`}
+          href={`${SITE_URL}/consulting`}
           style={{
             display: "inline-block",
             backgroundColor: "#BF0808",

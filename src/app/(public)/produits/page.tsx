@@ -104,7 +104,7 @@ export default function ProduitsPage() {
                   Vous ne trouvez pas votre produit ? Envoyez-nous le lien,
                   nous le sourçons pour vous.
                 </p>
-                <ButtonLink href="/contact" variant="primary" size="md" className="mt-6">
+                <ButtonLink href="/consulting" variant="primary" size="md" className="mt-6">
                   Envoyer ma demande
                 </ButtonLink>
               </div>
@@ -162,8 +162,8 @@ export default function ProduitsPage() {
                       )}
 
                       <div className="mt-6">
-                        <ButtonLink href="/contact" variant="primary" size="sm" className="group/btn w-full">
-                          Demander un devis
+                        <ButtonLink href="/consulting" variant="primary" size="sm" className="group/btn w-full">
+                          Consulter gratuitement
                           <ArrowRight className="h-3.5 w-3.5 transition group-hover/btn:translate-x-0.5" strokeWidth={2.5} />
                         </ButtonLink>
                       </div>

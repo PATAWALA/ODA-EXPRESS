@@ -115,7 +115,7 @@ export default function ProductRequestCTA() {
           {/* Actions — centrées */}
           <div className="mt-14 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <Link
-              href="/contact"
+              href="/consulting"
               className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-express-600 to-express-700 px-8 py-4 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)] sm:w-64"
             >
               Envoyer ma demande
