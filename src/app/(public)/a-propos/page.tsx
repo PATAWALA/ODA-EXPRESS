@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Award, Eye, Target, Users } from "lucide-react";
-import FinalCTA from "@/components/sections/FinalCTA";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -105,7 +104,6 @@ export default function AProposPage() {
         </div>
       </section>
 
-      <FinalCTA />
     </>
   );
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import FinalCTA from "@/components/sections/FinalCTA";
 import { SERVICES } from "@/content/services";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +85,6 @@ export default function ServicesPage() {
         </section>
       ))}
 
-      <FinalCTA />
     </>
   );
 }

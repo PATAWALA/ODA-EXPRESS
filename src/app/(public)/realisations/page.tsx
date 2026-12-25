@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Play } from "lucide-react";
 import GalleryLightbox from "@/components/widgets/GalleryLightbox";
-import FinalCTA from "@/components/sections/FinalCTA";
 import { REALISATION_CATEGORIES } from "@/content/realisations";
 import type { RealisationDisplay } from "@/lib/data/realisations";
 import { cn } from "@/lib/utils";
@@ -106,7 +105,6 @@ export default function RealisationsPage() {
         </div>
       </section>
 
-      <FinalCTA />
 
       {openIndex !== null && (
         <GalleryLightbox

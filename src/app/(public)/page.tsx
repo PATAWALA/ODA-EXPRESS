@@ -5,7 +5,6 @@ import ProductsSection from "@/components/sections/ProductsSection";
 import GallerySection from "@/components/sections/GallerySection";
 import AboutSection from "@/components/sections/AboutSection";
 import NewsletterSection from "@/components/widgets/NewsletterSection";
-import FinalCTA from "@/components/sections/FinalCTA";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.odasources.com";
 
@@ -35,7 +34,6 @@ export default function HomePage() {
       <GallerySection />
       <AboutSection />
       <NewsletterSection />
-      <FinalCTA />
     </>
   );
 }
