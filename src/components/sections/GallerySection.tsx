@@ -1,22 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Maximize2, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import GalleryLightbox from "@/components/widgets/GalleryLightbox";
 import { REALISATIONS, type Realisation } from "@/content/realisations";
-import { cn } from "@/lib/utils";
 
 const LIMIT = 6;
 
 /**
- * Section sombre : une grande image à gauche, la liste des projets à droite.
- * Survoler ou toucher un projet change l'image ; un clic sur l'image l'agrandit.
+ * Même grille et même comportement que la page Réalisations :
+ * tout est visible d'emblée, un clic ouvre la visionneuse.
  */
 export default function GallerySection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [active, setActive] = useState(0);
   // Départ : projets locaux (rendu immédiat), puis mêmes données que /realisations.
   const [source, setSource] = useState<Realisation[]>(REALISATIONS);
 
@@ -34,102 +31,66 @@ export default function GallerySection() {
     ...source.filter((r) => r.featured),
     ...source.filter((r) => !r.featured),
   ].slice(0, LIMIT);
-  const current = items[Math.min(active, items.length - 1)];
-
-  if (!current) return null;
 
   return (
-    <section className="bg-navy-950 py-20 text-white sm:py-28">
+    <section className="bg-white py-20 sm:py-28">
       <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-400">
-          Nos réalisations
-        </p>
-        <h2 className="mt-4 max-w-3xl font-display text-[34px] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[44px] lg:text-[54px]">
-          De vrais projets, livrés à de vrais clients.
-        </h2>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Image active */}
-          <button
-            type="button"
-            onClick={() => setOpenIndex(items.indexOf(current))}
-            aria-label={`Agrandir : ${current.title}`}
-            className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-navy-900 lg:col-span-7"
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-express-600">
+              Nos réalisations
+            </p>
+            <h2 className="mt-4 font-display text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-navy-900 sm:text-[44px] lg:text-[54px]">
+              De vrais projets, livrés à de vrais clients.
+            </h2>
+          </div>
+          <Link
+            href="/realisations"
+            className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-bold text-navy-900 transition hover:text-express-600"
           >
-            {items.map((item, i) => (
-              <Image
-                key={item.id}
+            Voir toutes les réalisations
+            <ArrowRight
+              className="h-4 w-4 transition group-hover:translate-x-1"
+              strokeWidth={2.5}
+            />
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`Agrandir : ${item.title}`}
+              className="group relative isolate aspect-[4/3] overflow-hidden rounded-2xl bg-navy-900 text-left"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={item.src}
                 alt={item.title}
-                fill
-                sizes="(min-width: 1024px) 760px, 100vw"
-                className={cn(
-                  "object-cover transition-opacity duration-500",
-                  i === active ? "opacity-100" : "opacity-0",
-                )}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-            ))}
-            {current.type === "video" && (
-              <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy-900">
-                <Play className="h-4 w-4" fill="currentColor" />
-              </span>
-            )}
-            <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy-900 transition group-hover:bg-express-600 group-hover:text-white">
-              <Maximize2 className="h-5 w-5" strokeWidth={2} />
-            </span>
-          </button>
-
-          {/* Liste des projets */}
-          <div className="flex flex-col lg:col-span-5">
-            <ul className="divide-y divide-white/10 border-y border-white/10">
-              {items.map((item, i) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={() => setActive(i)}
-                    aria-current={i === active}
-                    className="group flex w-full items-center gap-5 py-5 text-left"
-                  >
-                    <span
-                      className={cn(
-                        "w-8 shrink-0 text-[15px] font-bold tracking-[0.15em] transition",
-                        i === active ? "text-express-400" : "text-white/30",
-                      )}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className={cn(
-                          "block font-display text-[20px] font-medium leading-snug transition lg:text-[24px]",
-                          i === active ? "text-white" : "text-white/50",
-                        )}
-                      >
-                        {item.title}
-                      </span>
-                      <span className="mt-0.5 block text-[14px] text-white/50">
-                        {item.category}
-                        {item.country ? ` · ${item.country}` : ""}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              href="/realisations"
-              className="group mt-8 inline-flex items-center gap-2 text-[15px] font-bold text-white transition hover:text-express-400"
-            >
-              Voir toutes les réalisations
-              <ArrowRight
-                className="h-4 w-4 transition group-hover:translate-x-1"
-                strokeWidth={2.5}
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"
               />
-            </Link>
-          </div>
+              {item.type === "video" && (
+                <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy-900">
+                  <Play className="h-4 w-4" fill="currentColor" />
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                  {item.category}
+                </span>
+                <h3 className="mt-1 font-display text-[22px] font-medium leading-tight text-white">
+                  {item.title}
+                </h3>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
 
