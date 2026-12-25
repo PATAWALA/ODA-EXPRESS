@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ArrowRight, Mail } from "lucide-react";
+import { Menu, ArrowRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import MobileMenu from "./MobileMenu";
 import { cn } from "@/lib/utils";
@@ -11,10 +11,8 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Consulting", href: "/consulting" },
   { label: "Produits", href: "/produits" },
   { label: "Réalisations", href: "/realisations" },
-  { label: "À propos", href: "/a-propos" },
 ];
 
 export default function Header() {
@@ -41,31 +39,17 @@ export default function Header() {
             <Menu className="h-5 w-5" strokeWidth={2} />
           </button>
 
-          <div className="flex items-center gap-2 lg:hidden">
-            {/* Icône abonnement mobile */}
-            <Link
-              href="/newsletter"
-              aria-label="S'abonner à la veille"
-              title="S'abonner à la veille import"
-              className={cn(
-                "group relative flex h-11 w-11 items-center justify-center rounded-2xl border transition",
-                isActive("/newsletter")
-                  ? "border-navy-900 bg-navy-900 text-white shadow-md"
-                  : "border-zinc-200 bg-white text-navy-900 hover:border-navy-300 hover:bg-navy-50",
-              )}
-            >
-              <Mail className="h-4.5 w-4.5" strokeWidth={1.75} />
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-express-600" />
-            </Link>
-
-            {/* CTA principal mobile */}
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-2xl bg-express-600 hover:bg-express-700 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-sm transition hover:shadow-md"
-            >
-              Se faire accompagner
-            </Link>
+          <div className="lg:hidden">
+            <Logo variant="mark" width={40} priority />
           </div>
+
+          {/* CTA principal mobile : toujours visible */}
+          <Link
+            href="/consulting"
+            className="inline-flex items-center rounded-2xl bg-express-600 px-4 py-3 text-[13px] font-bold uppercase tracking-[0.08em] text-white shadow-sm transition hover:bg-express-700 lg:hidden"
+          >
+            Consulting gratuit
+          </Link>
 
           {/* ========== DESKTOP : logo + nav + actions ========== */}
           <div className="hidden shrink-0 items-center lg:flex">
@@ -97,40 +81,18 @@ export default function Header() {
 
           {/* Actions desktop */}
           <div className="hidden items-center gap-3 lg:flex">
-            {/* Icône abonnement — style discret */}
-            <Link
-              href="/newsletter"
-              aria-label="S'abonner à la veille import"
-              title="S'abonner à la veille import"
-              className={cn(
-                "group relative flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-300",
-                isActive("/newsletter")
-                  ? "border-navy-900 bg-navy-900 text-white shadow-md"
-                  : "border-zinc-200 bg-white text-navy-900 hover:border-navy-300 hover:bg-gradient-to-br hover:from-navy-50 hover:to-white hover:shadow-sm",
-              )}
-            >
-              <Mail
-                className="h-4.5 w-4.5 transition-transform duration-300 group-hover:scale-110"
-                strokeWidth={1.75}
-              />
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-express-600" />
-
-              {/* Tooltip au survol */}
-              <span className="pointer-events-none absolute -bottom-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-2xl border border-navy-100 bg-white px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-navy-900 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 lg:block">
-                S&apos;abonner
-              </span>
-            </Link>
-
-            {/* CTA principal */}
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 rounded-2xl bg-express-600 hover:bg-express-700 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)]"
+              className="inline-flex items-center rounded-2xl border border-zinc-300 px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-navy-900 transition hover:border-navy-900"
             >
               Se faire accompagner
-              <ArrowRight
-                className="h-4 w-4 transition group-hover:translate-x-0.5"
-                strokeWidth={2.5}
-              />
+            </Link>
+            <Link
+              href="/consulting"
+              className="group inline-flex items-center gap-2.5 rounded-2xl bg-express-600 px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.1em] text-white shadow-md transition-all duration-300 hover:bg-express-700 hover:shadow-[0_12px_32px_-12px_rgba(191,8,8,0.5)]"
+            >
+              Consulting gratuit
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
             </Link>
           </div>
         </div>

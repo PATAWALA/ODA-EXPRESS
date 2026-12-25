@@ -88,6 +88,13 @@ export default function ConsultingForm() {
       className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-[0_20px_60px_-30px_rgba(1,18,52,0.25)] sm:p-9"
     >
       <div>
+        <h2 className="font-display text-[26px] font-medium leading-tight text-navy-900">
+          Réservez votre consulting gratuit
+        </h2>
+        <p className="mt-1 text-[15px] text-zinc-500">Deux minutes. Rien à payer.</p>
+      </div>
+
+      <div>
         <label htmlFor="c-name" className={LABEL}>Votre nom</label>
         <input id="c-name" required autoComplete="name" value={form.name}
           onChange={(e) => update("name", e.target.value)} className={FIELD} />
@@ -135,7 +142,7 @@ export default function ConsultingForm() {
         disabled={state === "loading"}
         className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-express-600 px-7 py-4 text-[15px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-express-700 disabled:opacity-60"
       >
-        {state === "loading" ? "Envoi…" : "Consulter gratuitement"}
+        {state === "loading" ? "Envoi…" : "Réserver mon consulting gratuit"}
         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.5} />
       </button>
       <p className="text-center text-[14px] text-zinc-500">

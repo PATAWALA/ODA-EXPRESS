@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import NewsletterSection from "@/components/widgets/NewsletterSection";
 import ContactForm from "@/components/widgets/ContactForm";
 
 export const metadata: Metadata = {
@@ -36,6 +37,8 @@ export default function ContactPage() {
           </div>
         </Container>
       </section>
+
+      <NewsletterSection />
     </>
   );
 }
